@@ -4,7 +4,7 @@ Official companion code and machine-checked certification ledgers for:
 
 > **The $\ker(M_\rho \oplus L_\omega)$ Cross-Ratio Law: Double-Affine Kernel Characterization of Coupled Boomerang Tables, Zero-Tail Certification of Forced-Shift 5-Round Grøstl-512, and the SPN–Feistel Dichotomy**
 
-**Author:** Michał Glet (Military University of Technology, Warsaw, Poland; `michal.glet@wat.edu.pl`)  
+**Author:** Michał Glet (Military University of Technology, Warsaw, Poland; `michal.glet@wat.edu.pl`; ORCID: [0000-0002-0618-9655](https://orcid.org/0000-0002-0618-9655))  
 **Repository:** https://github.com/drhl/cross-ratio-kernel-boomerang
 
 This repository provides a **100% self-contained** suite of Python and ISO C++17 + OpenMP verification scripts together with the complete machine-readable JSON certification ledgers needed to independently reproduce and verify every theorem, table, live black-box witness, and formal `UNSAT` certification reported in the paper.
