@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+title: >-
+  Reproducibility Artifact for "The ker(M_rho + L_omega) Cross-Ratio Law:
+  Double-Affine Kernel Characterization of Coupled Boomerang Tables, Zero-Tail
+  Certification of Forced-Shift 5-Round Grøstl-512, and the SPN-Feistel
+  Dichotomy"
+message: >-
+  If you use this software, certification ledgers, or results in your research,
+  please cite the accompanying manuscript using the metadata in
+  preferred-citation (or cite this software repository directly).
+type: software
+authors:
+  - family-names: Glet
+    given-names: Michał
+    affiliation: Military University of Technology, Warsaw, Poland
+    email: michal.glet@wat.edu.pl
+    orcid: "https://orcid.org/0000-0002-0618-9655"
+repository-code: "https://github.com/drhl/cross-ratio-kernel-boomerang"
+url: "https://github.com/drhl/cross-ratio-kernel-boomerang"
+abstract: >-
+  Self-contained Python and ISO C++17 + OpenMP verification suite, tower-field
+  SAT DIMACS CNF exporter, and machine-checked JSON certification ledgers
+  reproducing all theorems, tables, live black-box witnesses, and the complete
+  1,024-configuration forced-shift 5-round Grøstl-512 impossible-boomerang
+  UNSAT certification (8,049,095,411 DFS nodes, zero survivors) for "The
+  ker(M_rho + L_omega) Cross-Ratio Law".
+keywords:
+  - symmetric cryptanalysis
+  - boomerang attack
+  - impossible boomerang
+  - double boomerang connectivity table
+  - boomerang connectivity table
+  - Groestl-512
+  - Rijndael
+  - CLEFIA
+  - SM4
+  - AES
+  - formal verification
+  - finite fields
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-30"
+preferred-citation:
+  type: unpublished
+  title: >-
+    The ker(M_rho + L_omega) Cross-Ratio Law: Double-Affine Kernel
+    Characterization of Coupled Boomerang Tables, Zero-Tail Certification of
+    Forced-Shift 5-Round Grøstl-512, and the SPN-Feistel Dichotomy
+  authors:
+    - family-names: Glet
+      given-names: Michał
+      affiliation: Military University of Technology, Warsaw, Poland
+      email: michal.glet@wat.edu.pl
+      orcid: "https://orcid.org/0000-0002-0618-9655"
+  year: 2026
+  month: 12
+  url: "https://github.com/drhl/cross-ratio-kernel-boomerang"
+  notes: "Preprint manuscript accompanied by the public reproducibility artifact."

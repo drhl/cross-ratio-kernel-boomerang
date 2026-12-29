@@ -54,6 +54,7 @@ python -B code/verify_all.py --full
 
 ```text
 .
+├── CITATION.cff                                      # Machine-readable citation metadata (CFF 1.2.0)
 ├── requirements.txt                                  # Minimal Python dependency (numpy>=1.24)
 ├── LICENSE                                           # MIT License
 ├── cpp/
