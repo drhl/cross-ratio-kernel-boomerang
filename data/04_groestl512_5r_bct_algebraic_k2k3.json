@@ -1,0 +1,376 @@
+{
+  "part1_algebraic_bct_theorem": {
+    "pairs_checked": 65025,
+    "ddt_gt_0_count": 32385,
+    "bct_gt_0_eq_ddt_gt_0": true,
+    "tr_inv_uv_exact_match": true,
+    "bct6_count": 510,
+    "bct6_exact_closed_form_verified": true,
+    "F4_minus_F2": [
+      "0xbc",
+      "0xbd"
+    ]
+  },
+  "part2_all_3K_b_eq_bp_proof": {
+    "P1024": {
+      "total_s2_b_eq_bp_survivors_of_16320": 0,
+      "all_8_forced_dcs_provably_b_neq_b_from_S2_alone": true,
+      "per_dc": {
+        "dc=0": {
+          "K_S3": 25,
+          "s2_alone_b_eq_bp_survivors_of_2040": 0,
+          "survivors_sample": []
+        },
+        "dc=1": {
+          "K_S3": 25,
+          "s2_alone_b_eq_bp_survivors_of_2040": 0,
+          "survivors_sample": []
+        },
+        "dc=2": {
+          "K_S3": 27,
+          "s2_alone_b_eq_bp_survivors_of_2040": 0,
+          "survivors_sample": []
+        },
+        "dc=3": {
+          "K_S3": 30,
+          "s2_alone_b_eq_bp_survivors_of_2040": 0,
+          "survivors_sample": []
+        },
+        "dc=11": {
+          "K_S3": 30,
+          "s2_alone_b_eq_bp_survivors_of_2040": 0,
+          "survivors_sample": []
+        },
+        "dc=12": {
+          "K_S3": 27,
+          "s2_alone_b_eq_bp_survivors_of_2040": 0,
+          "survivors_sample": []
+        },
+        "dc=13": {
+          "K_S3": 25,
+          "s2_alone_b_eq_bp_survivors_of_2040": 0,
+          "survivors_sample": []
+        },
+        "dc=14": {
+          "K_S3": 25,
+          "s2_alone_b_eq_bp_survivors_of_2040": 0,
+          "survivors_sample": []
+        }
+      }
+    },
+    "Q1024": {
+      "total_s2_b_eq_bp_survivors_of_16320": 4,
+      "all_8_forced_dcs_provably_b_neq_b_from_S2_alone": false,
+      "per_dc": {
+        "dc=0": {
+          "K_S3": 25,
+          "s2_alone_b_eq_bp_survivors_of_2040": 0,
+          "survivors_sample": []
+        },
+        "dc=1": {
+          "K_S3": 25,
+          "s2_alone_b_eq_bp_survivors_of_2040": 0,
+          "survivors_sample": []
+        },
+        "dc=2": {
+          "K_S3": 27,
+          "s2_alone_b_eq_bp_survivors_of_2040": 0,
+          "survivors_sample": []
+        },
+        "dc=3": {
+          "K_S3": 30,
+          "s2_alone_b_eq_bp_survivors_of_2040": 2,
+          "survivors_sample": [
+            [
+              2,
+              "0x19"
+            ],
+            [
+              7,
+              "0xd8"
+            ]
+          ]
+        },
+        "dc=11": {
+          "K_S3": 30,
+          "s2_alone_b_eq_bp_survivors_of_2040": 2,
+          "survivors_sample": [
+            [
+              0,
+              "0x70"
+            ],
+            [
+              7,
+              "0x57"
+            ]
+          ]
+        },
+        "dc=12": {
+          "K_S3": 27,
+          "s2_alone_b_eq_bp_survivors_of_2040": 0,
+          "survivors_sample": []
+        },
+        "dc=13": {
+          "K_S3": 25,
+          "s2_alone_b_eq_bp_survivors_of_2040": 0,
+          "survivors_sample": []
+        },
+        "dc=14": {
+          "K_S3": 25,
+          "s2_alone_b_eq_bp_survivors_of_2040": 0,
+          "survivors_sample": []
+        }
+      }
+    }
+  },
+  "part3_exact_k6_eq_2_all_16_shifts": {
+    "P1024": {
+      "dc=0": {
+        "variant": "P1024",
+        "dc": 0,
+        "r0": 0,
+        "r5": 0,
+        "K_S3": 25,
+        "k6": 2,
+        "total_configs": 1200,
+        "survivors_count": 0,
+        "survivors_sample": [],
+        "elapsed_s": 7.41
+      },
+      "dc=1": {
+        "variant": "P1024",
+        "dc": 1,
+        "r0": 0,
+        "r5": 0,
+        "K_S3": 25,
+        "k6": 2,
+        "total_configs": 1200,
+        "survivors_count": 0,
+        "survivors_sample": [],
+        "elapsed_s": 2.48
+      },
+      "dc=2": {
+        "variant": "P1024",
+        "dc": 2,
+        "r0": 0,
+        "r5": 0,
+        "K_S3": 27,
+        "k6": 2,
+        "total_configs": 1404,
+        "survivors_count": 0,
+        "survivors_sample": [],
+        "elapsed_s": 1.31
+      },
+      "dc=3": {
+        "variant": "P1024",
+        "dc": 3,
+        "r0": 0,
+        "r5": 0,
+        "K_S3": 30,
+        "k6": 2,
+        "total_configs": 1740,
+        "survivors_count": 0,
+        "survivors_sample": [],
+        "elapsed_s": 3.1
+      },
+      "dc=11": {
+        "variant": "P1024",
+        "dc": 11,
+        "r0": 0,
+        "r5": 0,
+        "K_S3": 30,
+        "k6": 2,
+        "total_configs": 1740,
+        "survivors_count": 0,
+        "survivors_sample": [],
+        "elapsed_s": 2.77
+      },
+      "dc=12": {
+        "variant": "P1024",
+        "dc": 12,
+        "r0": 0,
+        "r5": 0,
+        "K_S3": 27,
+        "k6": 2,
+        "total_configs": 1404,
+        "survivors_count": 0,
+        "survivors_sample": [],
+        "elapsed_s": 1.32
+      },
+      "dc=13": {
+        "variant": "P1024",
+        "dc": 13,
+        "r0": 0,
+        "r5": 0,
+        "K_S3": 25,
+        "k6": 2,
+        "total_configs": 1200,
+        "survivors_count": 0,
+        "survivors_sample": [],
+        "elapsed_s": 2.1
+      },
+      "dc=14": {
+        "variant": "P1024",
+        "dc": 14,
+        "r0": 0,
+        "r5": 0,
+        "K_S3": 25,
+        "k6": 2,
+        "total_configs": 1200,
+        "survivors_count": 0,
+        "survivors_sample": [],
+        "elapsed_s": 2.15
+      }
+    },
+    "Q1024": {
+      "dc=0": {
+        "variant": "Q1024",
+        "dc": 0,
+        "r0": 0,
+        "r5": 0,
+        "K_S3": 25,
+        "k6": 2,
+        "total_configs": 1200,
+        "survivors_count": 0,
+        "survivors_sample": [],
+        "elapsed_s": 2.1
+      },
+      "dc=1": {
+        "variant": "Q1024",
+        "dc": 1,
+        "r0": 0,
+        "r5": 0,
+        "K_S3": 25,
+        "k6": 2,
+        "total_configs": 1200,
+        "survivors_count": 0,
+        "survivors_sample": [],
+        "elapsed_s": 2.28
+      },
+      "dc=2": {
+        "variant": "Q1024",
+        "dc": 2,
+        "r0": 0,
+        "r5": 0,
+        "K_S3": 27,
+        "k6": 2,
+        "total_configs": 1404,
+        "survivors_count": 0,
+        "survivors_sample": [],
+        "elapsed_s": 2.41
+      },
+      "dc=3": {
+        "variant": "Q1024",
+        "dc": 3,
+        "r0": 0,
+        "r5": 0,
+        "K_S3": 30,
+        "k6": 2,
+        "total_configs": 1740,
+        "survivors_count": 0,
+        "survivors_sample": [],
+        "elapsed_s": 2.7
+      },
+      "dc=11": {
+        "variant": "Q1024",
+        "dc": 11,
+        "r0": 0,
+        "r5": 0,
+        "K_S3": 30,
+        "k6": 2,
+        "total_configs": 1740,
+        "survivors_count": 0,
+        "survivors_sample": [],
+        "elapsed_s": 2.75
+      },
+      "dc=12": {
+        "variant": "Q1024",
+        "dc": 12,
+        "r0": 0,
+        "r5": 0,
+        "K_S3": 27,
+        "k6": 2,
+        "total_configs": 1404,
+        "survivors_count": 0,
+        "survivors_sample": [],
+        "elapsed_s": 2.3
+      },
+      "dc=13": {
+        "variant": "Q1024",
+        "dc": 13,
+        "r0": 0,
+        "r5": 0,
+        "K_S3": 25,
+        "k6": 2,
+        "total_configs": 1200,
+        "survivors_count": 0,
+        "survivors_sample": [],
+        "elapsed_s": 2.13
+      },
+      "dc=14": {
+        "variant": "Q1024",
+        "dc": 14,
+        "r0": 0,
+        "r5": 0,
+        "K_S3": 25,
+        "k6": 2,
+        "total_configs": 1200,
+        "survivors_count": 0,
+        "survivors_sample": [],
+        "elapsed_s": 2.14
+      }
+    }
+  },
+  "part4_exact_k6_eq_3_P1024_prime": {
+    "dc=2": {
+      "variant": "P1024",
+      "dc": 2,
+      "r0": 0,
+      "r5": 0,
+      "K_S3": 27,
+      "k6": 3,
+      "total_configs": 23400,
+      "survivors_count": 0,
+      "survivors_sample": [],
+      "elapsed_s": 6.2
+    },
+    "dc=3": {
+      "variant": "P1024",
+      "dc": 3,
+      "r0": 0,
+      "r5": 0,
+      "K_S3": 30,
+      "k6": 3,
+      "total_configs": 32480,
+      "survivors_count": 0,
+      "survivors_sample": [],
+      "elapsed_s": 13.59
+    },
+    "dc=11": {
+      "variant": "P1024",
+      "dc": 11,
+      "r0": 0,
+      "r5": 0,
+      "K_S3": 30,
+      "k6": 3,
+      "total_configs": 32480,
+      "survivors_count": 0,
+      "survivors_sample": [],
+      "elapsed_s": 11.61
+    },
+    "dc=12": {
+      "variant": "P1024",
+      "dc": 12,
+      "r0": 0,
+      "r5": 0,
+      "K_S3": 27,
+      "k6": 3,
+      "total_configs": 23400,
+      "survivors_count": 0,
+      "survivors_sample": [],
+      "elapsed_s": 5.37
+    }
+  },
+  "live_witness_checks": [],
+  "elapsed_s": 94.97
+}

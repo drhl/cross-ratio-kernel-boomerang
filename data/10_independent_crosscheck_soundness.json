@@ -1,0 +1,55 @@
+{
+  "crosscheck_rijndael256_dc2_08_43": {
+    "dc": 2,
+    "b": 8,
+    "bp": 67,
+    "K": 6,
+    "total_surv": 263,
+    "by_k6": {
+      "0": 239,
+      "1": 24
+    }
+  },
+  "crosscheck_rijndael256_dc0_10_58": {
+    "dc": 0,
+    "b": 16,
+    "bp": 88,
+    "K": 10,
+    "total_surv": 1,
+    "by_k6": {
+      "1": 1
+    }
+  },
+  "exact_match_cpp_vs_bruteforce": true,
+  "gate5_zero_symmetry_ordered_dc0_10_58": {
+    "dc": 0,
+    "b": 16,
+    "bp": 88,
+    "K": 10,
+    "ordered_triples_c_cp_k6": 2,
+    "unordered_triples_c_cp_k6": 1,
+    "unordered_by_k6": {
+      "1": 1
+    },
+    "distinct_unordered_c_cp": 1
+  },
+  "gate5_zero_symmetry_ordered_dc2_08_43": {
+    "dc": 2,
+    "b": 8,
+    "bp": 67,
+    "K": 6,
+    "ordered_triples_c_cp_k6": 338,
+    "unordered_triples_c_cp_k6": 169,
+    "unordered_by_k6": {
+      "0": 154,
+      "1": 15
+    },
+    "distinct_unordered_c_cp": 168
+  },
+  "gate5_exact_swap_twin_invariance": true,
+  "groestl512_16_forced_shifts_total_states": "55976460898295572200",
+  "groestl512_16_forced_shifts_log2_states": 65.6015,
+  "groestl512_16_forced_shifts_total_nodes": 125907038,
+  "pruning_speedup_factor": 444585638638.3704,
+  "elapsed_s": 31.74
+}

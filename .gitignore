@@ -1,0 +1,40 @@
+# Python bytecode / environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Compiled C++ binaries and objects
+*.exe
+*.out
+*.o
+*.obj
+*.so
+*.dll
+*.dylib
+cpp/groestl512_cert
+
+# Re-run outputs & temporary working files
+results/
+*.tmp
+*.log
+*.bak
+
+# Manuscript / document files (excluded from public code/data repository)
+*.tex
+*.pdf
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
