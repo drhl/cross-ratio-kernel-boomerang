@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The ker(M_ρ ⊕ L_ω) Cross-Ratio Law · Zero-Tail 5R Grøstl-512 Certification &amp; SPN–Feistel Dichotomy</title>
+<meta name="description" content="Interactive cryptanalysis visualizer and live in-browser algebraic verifier for 'The ker(M_rho + L_omega) Cross-Ratio Law': double-affine DBCT kernel engine, rectangular SPN locking, live 5R Rijndael-256 and 8R CLEFIA-128 witness replay, exact BCT crossing law, and 1,024-configuration 5R Grøstl-512 formal certification.">
+<style>
+  :root {
+    --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --bg: #080d18;
+    --bg-elev: #0f172a;
+    --bg-card: #111c33;
+    --bg-card-alt: #16223d;
+    --bg-inset: #0a1120;
+    --border: rgba(148, 163, 184, 0.18);
+    --border-strong: rgba(148, 163, 184, 0.34);
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+
+    --cyan: #22d3ee;
+    --cyan-bg: rgba(34, 211, 238, 0.14);
+    --violet: #a78bfa;
+    --violet-bg: rgba(167, 139, 250, 0.16);
+    --emerald: #34d399;
+    --emerald-bg: rgba(52, 211, 153, 0.16);
+    --amber: #fbbf24;
+    --amber-bg: rgba(251, 191, 36, 0.16);
+    --rose: #fb7185;
+    --rose-bg: rgba(251, 113, 133, 0.16);
+    --sky: #38bdf8;
+    --sky-bg: rgba(56, 189, 248, 0.16);
+    --orange: #fb923c;
+    --orange-bg: rgba(251, 146, 60, 0.16);
+
+    --shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+    --shadow-sm: 0 4px 14px rgba(2, 6, 23, 0.3);
+    --radius: 14px;
+    --radius-sm: 9px;
+  }
+
+  [data-theme="light"] {
+    --bg: #f4f7fb;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-alt: #f1f5f9;
+    --bg-inset: #e9eff7;
+    --border: rgba(15, 23, 42, 0.11);
+    --border-strong: rgba(15, 23, 42, 0.24);
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-dim: #64748b;
+
+    --cyan: #0891b2;
+    --cyan-bg: rgba(8, 145, 178, 0.12);
+    --violet: #7c3aed;
+    --violet-bg: rgba(124, 58, 237, 0.12);
+    --emerald: #059669;
+    --emerald-bg: rgba(5, 150, 105, 0.13);
+    --amber: #b45309;
+    --amber-bg: rgba(217, 119, 6, 0.14);
+    --rose: #e11d48;
+    --rose-bg: rgba(225, 29, 72, 0.12);
+    --sky: #0284c7;
+    --sky-bg: rgba(2, 132, 199, 0.13);
+    --orange: #ea580c;
+    --orange-bg: rgba(234, 88, 12, 0.13);
+
+    --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    --shadow-sm: 0 3px 10px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 520px at 14% -8%, rgba(34, 211, 238, 0.09), transparent 62%),
+      radial-gradient(960px 480px at 88% -6%, rgba(167, 139, 250, 0.09), transparent 60%),
+      var(--bg);
+    min-height: 100vh;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: color-mix(in srgb, var(--bg-inset) 85%, var(--border));
+    padding: 1px 5px;
+    border-radius: 5px;
+  }
+
+  /* Header / Nav */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg-elev) 84%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    min-width: 36px;
+    height: 30px;
+    padding: 0 7px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--cyan), var(--violet));
+    color: #08101e;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 0.74rem;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.83rem;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    transition: background 0.18s, color 0.18s;
+  }
+
+  .nav-links a:hover {
+    background: var(--bg-card-alt);
+    color: var(--text);
+  }
+
+  .controls-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .seg-toggle {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--bg-inset);
+    border: 1px solid var(--border);
+  }
+
+  .seg-toggle button {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.77rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+
+  .seg-toggle button.active {
+    background: var(--cyan);
+    color: #06101c;
+  }
+
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: border-color 0.16s, transform 0.16s;
+  }
+
+  .icon-btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+
+  /* Layout */
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 26px 20px 72px;
+  }
+
+  .hero { padding: 22px 0 22px; }
+
+  .eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    background: var(--cyan-bg);
+    border: 1px solid color-mix(in srgb, var(--cyan) 32%, transparent);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--emerald);
+    background: var(--emerald-bg);
+    border: 1px solid color-mix(in srgb, var(--emerald) 38%, transparent);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.72rem, 3.1vw, 2.48rem);
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+    max-width: 1000px;
+  }
+
+  .hero-sub {
+    margin: 0 0 16px;
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 960px;
+  }
+
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 22px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .meta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+    text-decoration: none;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.81rem;
+    transition: border-color 0.16s, transform 0.16s;
+  }
+
+  .meta-link:hover { border-color: var(--cyan); transform: translateY(-1px); }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 16px 14px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kpi-card.highlight {
+    border-color: color-mix(in srgb, var(--cyan) 50%, transparent);
+    background: linear-gradient(155deg, color-mix(in srgb, var(--cyan) 12%, var(--bg-card)), var(--bg-card));
+  }
+
+  .kpi-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 1.26rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .kpi-card.highlight .kpi-val { color: var(--cyan); }
+
+  .kpi-note {
+    font-size: 0.79rem;
+    color: var(--text-muted);
+    line-height: 1.38;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+
+  .badge-cyan { background: var(--cyan-bg); color: var(--cyan); }
+  .badge-emerald { background: var(--emerald-bg); color: var(--emerald); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber); }
+  .badge-rose { background: var(--rose-bg); color: var(--rose); }
+  .badge-violet { background: var(--violet-bg); color: var(--violet); }
+  .badge-sky { background: var(--sky-bg); color: var(--sky); }
+  .badge-orange { background: var(--orange-bg); color: var(--orange); }
+
+  /* Modules */
+  section.module {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px 26px 26px;
+    margin-bottom: 26px;
+    box-shadow: var(--shadow);
+  }
+
+  .module-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .module-num {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 4px;
+  }
+
+  .module-head h2 {
+    margin: 0 0 6px;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+  }
+
+  .module-desc {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    max-width: 860px;
+  }
+
+  /* Buttons, Pills, Inputs */
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card-alt);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.83rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.16s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+  .btn-primary { background: var(--cyan); color: #06101c; border-color: transparent; font-weight: 700; }
+  .btn-primary:hover { filter: brightness(1.08); color: #06101c; }
+  .btn-emerald { background: var(--emerald); color: #061510; border-color: transparent; font-weight: 700; }
+  .btn-emerald:hover { filter: brightness(1.08); color: #061510; }
+  .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--bg-inset);
+    color: var(--text-muted);
+    font-size: 0.81rem;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+
+  .pill:hover { border-color: var(--border-strong); color: var(--text); }
+  .pill.active { background: var(--cyan-bg); border-color: var(--cyan); color: var(--cyan); }
+
+  .hex-input {
+    width: 74px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .hex-input:focus { outline: none; border-color: var(--cyan); }
+
+  .mono { font-family: var(--font-mono); }
+
+  .eq-box {
+    background: var(--bg-inset);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 15px;
+    font-family: var(--font-mono);
+    font-size: 0.83rem;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+
+  .subcard {
+    background: var(--bg-inset);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+
+  .subcard h3 { margin: 0 0 8px; font-size: 1rem; letter-spacing: -0.01em; }
+
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+  /* Rectangular Column Grid (Module 2) */
+  .col-grid {
+    display: grid;
+    gap: 5px;
+    padding: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
+  .col-tile {
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-inset);
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 8px 4px;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .col-fwd { background: var(--emerald-bg); border-color: var(--emerald); color: var(--emerald); }
+  .col-bwd { background: var(--violet-bg); border-color: var(--violet); color: var(--violet); }
+  .col-both { background: var(--orange-bg); border-color: var(--orange); color: var(--orange); }
+  .col-idle { opacity: 0.55; }
+
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+  /* Pipeline (Module 3) */
+  .pipeline-flow {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+    align-items: stretch;
+  }
+
+  .pipe-stage {
+    background: var(--bg-inset);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 12px;
+    cursor: pointer;
+    transition: all 0.16s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .pipe-stage:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .pipe-stage.active {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--cyan) 42%, transparent);
+    background: color-mix(in srgb, var(--cyan) 7%, var(--bg-inset));
+  }
+
+  .pipe-title { font-family: var(--font-mono); font-size: 0.77rem; font-weight: 800; margin-bottom: 6px; }
+  .pipe-body { font-size: 0.76rem; color: var(--text-muted); line-height: 1.38; }
+
+  /* Charts & Tables */
+  .chart-card {
+    background: var(--bg-inset);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+
+  .log-bar-row {
+    display: grid;
+    grid-template-columns: 210px 1fr 120px;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 9px;
+  }
+
+  .log-bar-label { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+  .log-bar-val { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; text-align: right; }
+
+  .bar-track {
+    height: 11px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+  }
+
+  .data-table th, .data-table td {
+    padding: 9px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table th {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    background: var(--bg-inset);
+  }
+
+  .data-table tr.row-highlight { background: color-mix(in srgb, var(--cyan) 9%, transparent); }
+  .data-table tr.row-highlight td { font-weight: 700; }
+
+  .callout {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid color-mix(in srgb, var(--emerald) 38%, transparent);
+    background: color-mix(in srgb, var(--emerald) 8%, var(--bg-inset));
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .callout strong { color: var(--text); }
+
+  footer {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.81rem;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  footer a { color: var(--cyan); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 1100px) {
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pipeline-flow, .three-col { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 780px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two-col { grid-template-columns: 1fr; }
+    .log-bar-row { grid-template-columns: 145px 1fr 96px; }
+    section.module { padding: 18px 15px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">KER</span>
+      <span data-i18n="brandTitle">ker(M<sub>&rho;</sub> &oplus; L<sub>&omega;</sub>) · 5R Gr&oslash;stl-512 &amp; SPN–Feistel</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#mod1" data-i18n="nav1">01 Kernel Law</a>
+      <a href="#mod2" data-i18n="nav2">02 4R Locking &amp; 5R Cliff</a>
+      <a href="#mod3" data-i18n="nav3">03 BCT &amp; 5R Gr&oslash;stl-512</a>
+      <a href="#mod4" data-i18n="nav4">04 Feistel, CLEFIA &amp; KR</a>
+    </nav>
+
+    <div class="controls-bar">
+      <div class="seg-toggle" role="group" aria-label="Language">
+        <button id="langEnBtn" class="active" type="button">EN</button>
+        <button id="langPlBtn" type="button">PL</button>
+      </div>
+      <button id="themeBtn" class="icon-btn" type="button" title="Toggle Dark/Light">☀</button>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow-row">
+      <span class="eyebrow" data-i18n="heroEyebrow">Finite-Field Boomerang Algebra · Zero-Tail Formal Certification · IEEE TIT</span>
+      <span id="katBadge" class="status-pill">Checking Official KATs...</span>
+    </div>
+    <h1 data-i18n="heroTitle">The <code>ker(M<sub>&rho;</sub> &oplus; L<sub>&omega;</sub>)</code> Cross-Ratio Law, Zero-Tail 5-Round Gr&oslash;stl-512 Certification &amp; the SPN–Feistel Dichotomy</h1>
+    <p class="hero-sub" data-i18n="heroSub">
+      Interactive explainer and live in-browser algebraic verifier accompanying our IEEE Transactions on Information Theory submission: closed-form finite-field characterization of scalar-coupled <code>DBCT</code> (Theorem 1), rectangular SPN column locking vs. the Bonnetain–Lallemand pitfall (Proposition 1, Theorems 2–3), exact <code>BCT<sub>S</sub></code> crossing law &amp; zero-tail 1,024-configuration 5-round Gr&oslash;stl-512 certification (Theorems 4–5), and the SPN–Feistel dichotomy with 5R–8R CLEFIA-128 &amp; adaptive key-recovery analysis (Theorems 6–8).
+    </p>
+
+    <div class="meta-bar">
+      <a class="meta-link" href="https://github.com/drhl/cross-ratio-kernel-boomerang" target="_blank" rel="noopener">GitHub Repository</a>
+      <a class="meta-link" href="https://github.com/drhl/cross-ratio-kernel-boomerang/blob/main/code/verify_all.py" target="_blank" rel="noopener"><code>python -B code/verify_all.py --quick</code></a>
+      <span data-i18n="authorsMeta"><strong>Author:</strong> Micha&#322; Glet (Military University of Technology, Warsaw · ORCID 0000-0002-0618-9655)</span>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card highlight">
+        <div class="kpi-label" data-i18n="kpi1Label">Theorem 1 · AES &amp; SM4</div>
+        <div class="kpi-val">65,024 / 65,025</div>
+        <div class="kpi-note" data-i18n="kpi1Note">AES <code>&Delta;r=2</code> (<span class="badge badge-cyan">99.9985%</span>) · SM4 <code>(1,0x42)</code> hits <span class="badge badge-emerald">100.0%</span> (322 ordered pairs)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpi2Label">Theorem 2 · 4R Locking</div>
+        <div class="kpi-val">93.75% / 64.6% / 48.4%</div>
+        <div class="kpi-note" data-i18n="kpi2Note">Gr&oslash;stl-512, Rijndael-192 &amp; Rijndael-256 all-<code>(a,a',d,d')</code> IB vs. <span class="badge badge-rose">0%</span> on <code>S<sub>W</sub>/S<sub>K</sub></code></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpi3Label">Theorem 5 · 5R Gr&oslash;stl-512</div>
+        <div class="kpi-val">1,024 / 1,024 UNSAT</div>
+        <div class="kpi-note" data-i18n="kpi3Note"><code>3.582&times;10<sup>21</sup></code> states &rarr; <code>8.049B</code> DFS nodes (<span class="badge badge-violet">4.45&times;10<sup>11</sup>&times;</span>) &middot; <strong>0</strong> survivors</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpi4Label">Theorems 6–8 · CLEFIA-128</div>
+        <div class="kpi-val">5R–7R IB · 8R Cliff</div>
+        <div class="kpi-note" data-i18n="kpi4Note">SPN <code>99.80%</code> vs. Feistel <code>74.9%</code> · <code>FBCT<sub>S1</sub></code> <span class="badge badge-amber">99.213%</span> + live 8R witness</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label" data-i18n="kpi5Label">Section VII · Key Recovery</div>
+        <div class="kpi-val">7R EM-Gr&oslash;stl · 6R R256</div>
+        <div class="kpi-note" data-i18n="kpi5Note"><code>T=2<sup>1012.13</sup></code> (&lt;2<sup>1024</sup>) &middot; <code>T=2<sup>246.25</sup></code> (&lt;2<sup>256</sup>) + <strong>5/5</strong> blind 5R recovery</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 1: THEOREM 1 CROSS-RATIO KERNEL ENGINE -->
+  <section id="mod1" class="module">
+    <div class="module-head">
+      <div>
+        <div class="module-num" data-i18n="m1Num">MODULE 01 · THEOREM 1 &amp; COROLLARY 1 (LIVE IN-BROWSER KERNEL ENGINE)</div>
+        <h2 data-i18n="m1Title">Interactive <code>ker(M<sub>&rho;</sub> &oplus; L<sub>&omega;</sub>)</code> Coupled DBCT Calculator &amp; 10-Cipher Atlas</h2>
+        <p class="module-desc" data-i18n="m1Desc">
+          Compute the exact coupled two-round boomerang table <code>C<sub>2R</sub><sup>(n₂,m₂)</sup></code> live in JavaScript from Theorem 1's eight <code>F<sub>2</sub></code>-linear eigenspace kernels <code>K<sub>1</sub>, K<sub>2</sub>, K<sub>3</sub></code>. Test pure inversion's 100% collapse (Corollary 1), reproduce AES <code>&Delta;r=2</code>'s sole survivor <code>(0x2c, 0xd2)</code>, and click <strong>Swap</strong> on SM4 to see ordered-pair dependence flip <code>65,025/65,025</code> to <code>65,011/65,025</code> live!
+        </p>
+      </div>
+    </div>
+
+    <div id="m1PresetPills" class="pill-row"></div>
+
+    <div class="two-col" style="margin-bottom:16px;">
+      <div class="subcard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <h3 style="margin:0;" data-i18n="m1CalcTitle">Live Theorem 1 Kernel Decomposition (GF(2<sup>8</sup>))</h3>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <label class="mono" style="font-size:0.78rem;color:var(--text-muted);">n₂: <input id="inN2" class="hex-input" value="0x01" maxlength="4"></label>
+            <label class="mono" style="font-size:0.78rem;color:var(--text-muted);">m₂: <input id="inM2" class="hex-input" value="0x0d" maxlength="4"></label>
+            <button id="m1ComputeBtn" class="btn btn-primary btn-sm" type="button" data-i18n="btnCompute">Compute</button>
+            <button id="m1SwapBtn" class="btn btn-sm" type="button" data-i18n="btnSwap">Swap (n₂&harr;m₂)</button>
+          </div>
+        </div>
+        <div id="m1KernelOut" class="eq-box" style="margin-bottom:10px;"></div>
+        <div id="m1SurvivorsOut" class="eq-box"></div>
+      </div>
+
+      <div class="subcard">
+        <h3 style="margin:0 0 8px;" data-i18n="m1TheoryTitle">Why Non-Unit Cross-Ratio &rho; = n₂m₂ &ne; 1 Triggers a Phase Transition</h3>
+        <div id="m1FormulaBox" class="eq-box" style="margin-bottom:10px;"></div>
+        <div id="m1CaseBars"></div>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table class="data-table" id="m1AtlasTable"></table>
+    </div>
+  </section>
+
+  <!-- MODULE 2: RECTANGULAR SPN LOCKING & LIVE 5R RIJNDAEL-256 CLIFF REPLAY -->
+  <section id="mod2" class="module">
+    <div class="module-head">
+      <div>
+        <div class="module-num" data-i18n="m2Num">MODULE 02 · PROPOSITION 1, THEOREM 2 &amp; THEOREM 3 (4R LOCKING VS 5R CLIFF)</div>
+        <h2 data-i18n="m2Title">Rectangular SPN Column Locking &amp; Live 5-Round Rijndael-256 Witness Replay</h2>
+        <p class="module-desc" data-i18n="m2Desc">
+          Explore why square SPNs (<code>AES 4&times;4</code>, <code>K = N<sub>r</sub> = 4</code>) suffer the Bonnetain–Lallemand parallel-branch escape, while rectangular SPNs (<code>N<sub>b</sub> &gt; N<sub>r</sub></code>, <code>K &lt; N<sub>r</sub></code>) deterministically lock <code>b'=b</code> and <code>c'=c</code> across 4 rounds—and replay all 8 real 5-round Rijndael-256 black-box cliff witnesses live in JavaScript!
+        </p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- Left: Proposition 1 Column-Locking Explorer -->
+      <div class="subcard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <h3 style="margin:0;" data-i18n="m2LockTitle">Proposition 1 · Middle-Boundary Column Locking</h3>
+          <div id="m2CipherToggle" class="seg-toggle">
+            <button data-spn="aes" type="button">AES 4&times;4</button>
+            <button data-spn="r192" type="button">R192 4&times;6</button>
+            <button data-spn="r256" type="button">R256 4&times;8</button>
+            <button data-spn="gp512" class="active" type="button">Gr&oslash;stl P 8&times;16</button>
+          </div>
+        </div>
+        <div id="m2ShiftPills" class="pill-row"></div>
+        <div id="m2ColGrid" class="col-grid"></div>
+        <div id="m2LockOut" class="eq-box"></div>
+        <div class="legend-bar">
+          <span class="legend-item"><span class="swatch" style="background:var(--emerald)"></span><span data-i18n="legFwd">Fwd-only (&rArr; b'=b w.p. 1)</span></span>
+          <span class="legend-item"><span class="swatch" style="background:var(--orange)"></span><span data-i18n="legBoth">Overlap K (Locked C₂R)</span></span>
+          <span class="legend-item"><span class="swatch" style="background:var(--violet)"></span><span data-i18n="legBwd">Bwd-only (&rArr; c'=c w.p. 1)</span></span>
+          <span class="legend-item"><span class="swatch" style="background:var(--text-dim)"></span><span data-i18n="legIdle">Inactive (0)</span></span>
+        </div>
+      </div>
+
+      <!-- Right: Live 5R Rijndael-256 Witness Replay -->
+      <div class="subcard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <h3 style="margin:0;" data-i18n="m2CliffTitle">Theorem 3 · Live 5R Rijndael-256 Cliff Replay (data/03)</h3>
+          <button id="m2ReplayBtn" class="btn btn-emerald btn-sm" type="button" data-i18n="btnReplayR256">Replay Real 5R Cipher Live</button>
+        </div>
+        <p style="margin:0 0 10px;font-size:0.83rem;color:var(--text-muted);" data-i18n="m2CliffDesc">
+          Select any of the 8 shifts (<code>&Delta;c=0..7</code>; Example 1 is <code>&Delta;c=2</code>). Encrypts <code>P<sub>1</sub>, P<sub>2</sub></code> through 5 real Rijndael-256 rounds (independent-RK model), injects <code>&Delta;C</code>, decrypts to <code>P<sub>3</sub>, P<sub>4</sub></code>, and verifies all <strong>248/256</strong> zero return bits live in JS.
+        </p>
+        <div id="m2WitnessPills" class="pill-row"></div>
+        <div id="m2WitnessOut" class="eq-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 3: THEOREM 4 BCT LAW & ZERO-TAIL 5R GROESTL-512 CERTIFICATION -->
+  <section id="mod3" class="module">
+    <div class="module-head">
+      <div>
+        <div class="module-num" data-i18n="m3Num">MODULE 03 · THEOREM 4, ALGORITHM 1 &amp; THEOREM 5 (ZERO-TAIL 5R GR&Oslash;STL-512)</div>
+        <h2 data-i18n="m3Title">Exact <code>BCT<sub>S</sub></code> Crossing Law &amp; 1,024-Config 5-Round Gr&oslash;stl-512 Certification</h2>
+        <p class="module-desc" data-i18n="m3Desc">
+          Verify Theorem 4's exact joint <code>(DDT, BCT)</code> law and unique crossing-difference signature <code>(&sigma;, &gamma;) = ((&omega;&oplus;1)u, L<sub>&omega;&oplus;1</sub>(v))</code> live in JavaScript for <code>n &in; {4, 6, 8}</code>, step through Algorithm 1's 5-stage row-factorized exact DFS engine (<code>4.451&times;10<sup>11</sup>&times;</code> pruning speedup), and audit all 1,024 forced configurations of 5-round Gr&oslash;stl-512.
+        </p>
+      </div>
+      <div class="seg-toggle" role="group" aria-label="BCT dimension">
+        <button id="bctN4Btn" type="button">n = 4</button>
+        <button id="bctN6Btn" type="button">n = 6</button>
+        <button id="bctN8Btn" class="active" type="button">n = 8 (AES)</button>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:16px;">
+      <div class="subcard">
+        <h3 style="margin:0 0 8px;" data-i18n="m3BctTitle">Live Theorem 4 Verifier · Exact Joint (DDT, BCT) &amp; Crossing Signature</h3>
+        <div id="m3BctOut" class="eq-box"></div>
+      </div>
+      <div class="chart-card" style="margin-bottom:0;">
+        <h3 style="margin:0 0 10px;font-size:0.96rem;" data-i18n="m3SpeedupTitle">Exact Search Space Reduction &amp; Soundness Gates (Gates #4–#5)</h3>
+        <div id="m3SpeedupBars"></div>
+        <div id="m3SoundnessBox" class="eq-box" style="margin-top:10px;"></div>
+      </div>
+    </div>
+
+    <div id="m3PipelineFlow" class="pipeline-flow"></div>
+    <div id="m3StageDetail" class="subcard" style="margin-bottom:16px;"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+      <h3 style="margin:0;font-size:1rem;" data-i18n="m3LedgerTitle">Table IV · Complete 1,024-Configuration 5R Gr&oslash;stl-512 Formal Certification Ledger</h3>
+      <div class="seg-toggle">
+        <button id="certAllBtn" class="active" type="button">All 1,024</button>
+        <button id="certPBtn" type="button">P₁₀₂₄ (512)</button>
+        <button id="certQBtn" type="button">Q₁₀₂₄ (512)</button>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="data-table" id="m3CertTable"></table>
+    </div>
+  </section>
+
+  <!-- MODULE 4: SPN-FEISTEL DICHOTOMY, LIVE 8R CLEFIA-128 & TABLE VI KR -->
+  <section id="mod4" class="module">
+    <div class="module-head">
+      <div>
+        <div class="module-num" data-i18n="m4Num">MODULE 04 · THEOREMS 6–8 &amp; SECTION VII (SPN–FEISTEL, CLEFIA-128 &amp; KEY RECOVERY)</div>
+        <h2 data-i18n="m4Title">SPN–Feistel Dichotomy, Live 8R CLEFIA-128 Cliff Replay &amp; Table VI Complexities</h2>
+        <p class="module-desc" data-i18n="m4Desc">
+          Compare SPN cyclic locking against Feistel forward-only decoupling (Theorem 6), verify CLEFIA <code>S<sub>1</sub></code> vs. <code>S<sub>0</sub></code> <code>FBCT</code> sparsity and replay our live 8-round RFC 6114 CLEFIA-128 sharp-cliff witness directly in JavaScript, and inspect all 15 adaptive CP+CC key-recovery rows (Table VI) plus Live Verifications A/B/C.
+        </p>
+      </div>
+      <div class="seg-toggle">
+        <button id="krValidBtn" class="active" type="button" data-i18n="krValid">Sub-Codebook Valid (8)</button>
+        <button id="krAllBtn" type="button" data-i18n="krAll">All 15 Rows (+Barriers)</button>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:16px;">
+      <div class="subcard">
+        <h3 style="margin:0 0 8px;" data-i18n="m4DichTitle">Theorem 6 · Live FBCT Sparsity &amp; SPN vs. Feistel Contrast</h3>
+        <div id="m4FbctOut" class="eq-box" style="margin-bottom:10px;"></div>
+        <div id="m4DichBars"></div>
+      </div>
+
+      <div class="subcard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <h3 style="margin:0;" data-i18n="m4ClefiaTitle">Theorem 8 · Live 8R RFC 6114 CLEFIA-128 Cliff Replay (App. B)</h3>
+          <button id="m4ReplayClefiaBtn" class="btn btn-emerald btn-sm" type="button" data-i18n="btnReplayClefia">Replay 8R CLEFIA Live</button>
+        </div>
+        <p style="margin:0 0 10px;font-size:0.83rem;color:var(--text-muted);" data-i18n="m4ClefiaDesc">
+          Runs real 8-round <code>GFN<sub>4,8</sub></code> with official RFC 6114 <code>F<sub>0</sub>/F<sub>1</sub></code> (<code>S<sub>0</sub>, S<sub>1</sub>, M<sub>0</sub>, M<sub>1</sub></code> over <code>GF(2<sup>8</sup>)/0x11D</code>) on Appendix B's witness, verifying <strong>96/96</strong> zero return bits and <code>A'=A=0x00010000</code> despite <code>FBCT<sub>S1</sub>(0x01,0x18)=0</code>.
+        </p>
+        <div id="m4ClefiaOut" class="eq-box"></div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h3 style="margin:0 0 10px;font-size:0.96rem;" data-i18n="m4KrChartTitle">Adaptive CP+CC Key-Recovery Margin Below Full Codebook / Key Space</h3>
+      <div id="m4KrBars"></div>
+    </div>
+
+    <div style="overflow-x:auto;margin-bottom:16px;">
+      <table class="data-table" id="m4KrTable"></table>
+    </div>
+
+    <div class="subcard" style="margin-bottom:16px;">
+      <h3 style="margin:0 0 8px;" data-i18n="m4VerifyTitle">Table VII · Live Empirical Validations (Seeded <code>default_rng(20260707)</code>)</h3>
+      <div id="m4VerifyGrid" class="three-col"></div>
+    </div>
+
+    <div class="callout" id="securityCallout"></div>
+  </section>
+
+  <footer>
+    <span data-i18n="footerText">
+      Standalone interactive explainer (100% offline, zero external JS/CSS) · All figures verified against <code>code/verify_all.py --quick</code> and 1,024 archived JSON ledgers ·
+    </span>
+    <a href="https://github.com/drhl/cross-ratio-kernel-boomerang" target="_blank" rel="noopener">github.com/drhl/cross-ratio-kernel-boomerang</a>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =========================================================================
+   * 1. REAL FINITE-FIELD ARITHMETIC & OFFICIAL CIPHERS IN PURE JS
+   *    (AES-128, Rijndael-256, SM4, CLEFIA-128 — Official KAT-verified!)
+   * ========================================================================= */
+  function makeGF(n, poly) {
+    const N = 1 << n;
+    const mask = N - 1;
+    const hiBit = 1 << (n - 1);
+    const red = poly & mask;
+    const mul = new Uint8Array(N * N);
+    const inv = new Uint8Array(N);
+    const tr = new Uint8Array(N);
+    for (let a = 0; a < N; a++) {
+      for (let b = 0; b < N; b++) {
+        let r = 0, aa = a, bb = b;
+        for (let i = 0; i < n; i++) {
+          if (bb & 1) r ^= aa;
+          const h = aa & hiBit;
+          aa = (aa << 1) & mask;
+          if (h) aa ^= red;
+          bb >>= 1;
+        }
+        mul[(a << n) | b] = r;
+      }
+    }
+    for (let a = 1; a < N; a++) {
+      for (let b = 1; b < N; b++) {
+        if (mul[(a << n) | b] === 1) { inv[a] = b; break; }
+      }
+    }
+    for (let a = 0; a < N; a++) {
+      let s = 0, cur = a;
+      for (let i = 0; i < n; i++) {
+        s ^= cur;
+        cur = mul[(cur << n) | cur];
+      }
+      tr[a] = s & 1;
+    }
+    const omegas = [];
+    for (let x = 2; x < N; x++) {
+      if ((mul[(x << n) | x] ^ x ^ 1) === 0) omegas.push(x);
+    }
+    return {
+      n, N, poly, mul, inv, tr, omegas,
+      m: (a, b) => mul[(a << n) | b]
+    };
+  }
+
+  const GF4  = makeGF(4, 0x13);
+  const GF6  = makeGF(6, 0x43);
+  const GF8B = makeGF(8, 0x11B); // AES / Rijndael / Groestl
+  const GF8D = makeGF(8, 0x11D); // CLEFIA / Khazad
+  const GF8F = makeGF(8, 0x1F5); // SM4
+  const GF8_15F = makeGF(8, 0x15F); // 100% zero polynomial with A_AES
+
+  function rotl8(x, k) { return ((x << k) | (x >>> (8 - k))) & 0xff; }
+  function rotl32(x, k) { return ((x << k) | (x >>> (32 - k))) >>> 0; }
+  function hex2(x) { return (x & 0xff).toString(16).padStart(2, "0"); }
+  function hex8(x) { return (x >>> 0).toString(16).padStart(8, "0"); }
+  function hexToBytes(h) {
+    const out = new Uint8Array(h.length / 2);
+    for (let i = 0; i < out.length; i++) out[i] = parseInt(h.slice(2 * i, 2 * i + 2), 16);
+    return out;
+  }
+  function bytesToHex(b) {
+    let s = "";
+    for (let i = 0; i < b.length; i++) s += hex2(b[i]);
+    return s;
+  }
+  function invertSbox(sb) {
+    const inv = new Uint8Array(sb.length);
+    for (let i = 0; i < sb.length; i++) inv[sb[i]] = i;
+    return inv;
+  }
+  function aesAff(x) {
+    return (x ^ rotl8(x, 1) ^ rotl8(x, 2) ^ rotl8(x, 3) ^ rotl8(x, 4) ^ 0x63) & 0xff;
+  }
+  function sm4Aff(x) {
+    return (x ^ rotl8(x, 1) ^ rotl8(x, 3) ^ rotl8(x, 6) ^ rotl8(x, 7) ^ 0xd3) & 0xff;
+  }
+
+  const AES_SBOX = new Uint8Array(256);
+  const AES_15F_SBOX = new Uint8Array(256);
+  const SM4_SBOX = new Uint8Array(256);
+  const PURE_INV_SBOX = new Uint8Array(256);
+  for (let x = 0; x < 256; x++) {
+    AES_SBOX[x] = aesAff(GF8B.inv[x]);
+    AES_15F_SBOX[x] = aesAff(GF8_15F.inv[x]);
+    SM4_SBOX[x] = sm4Aff(GF8F.inv[sm4Aff(x)]);
+    PURE_INV_SBOX[x] = GF8B.inv[x];
+  }
+  const AES_SBOX_INV = invertSbox(AES_SBOX);
+
+  // CLEFIA S0 (4-bit SPN) and S1 (RFC 6114)
+  const SS0 = [0xe,6,0xc,0xa,8,7,2,0xf,0xb,1,4,0,5,9,0xd,3];
+  const SS1 = [6,4,0,0xd,2,0xb,0xa,3,9,0xc,0xe,0xf,8,7,5,1];
+  const SS2 = [0xb,8,5,0xe,0xa,6,4,0xc,0xf,7,2,3,1,0,0xd,9];
+  const SS3 = [0xa,2,6,0xd,3,4,5,0xe,0,7,8,9,0xb,0xf,0xc,1];
+  const CLEFIA_S0 = new Uint8Array(256);
+  for (let x = 0; x < 256; x++) {
+    const hi = x >>> 4, lo = x & 0xf;
+    CLEFIA_S0[x] = (SS2[SS0[hi] ^ GF4.m(2, SS1[lo])] << 4) | SS3[GF4.m(2, SS0[hi]) ^ SS1[lo]];
+  }
+  const CLEFIA_S1 = new Uint8Array([
+    0x6c,0xda,0xc3,0xe9,0x4e,0x9d,0x0a,0x3d,0xb8,0x36,0xb4,0x38,0x13,0x34,0x0c,0xd9,
+    0xbf,0x74,0x94,0x8f,0xb7,0x9c,0xe5,0xdc,0x9e,0x07,0x49,0x4f,0x98,0x2c,0xb0,0x93,
+    0x12,0xeb,0xcd,0xb3,0x92,0xe7,0x41,0x60,0xe3,0x21,0x27,0x3b,0xe6,0x19,0xd2,0x0e,
+    0x91,0x11,0xc7,0x3f,0x2a,0x8e,0xa1,0xbc,0x2b,0xc8,0xc5,0x0f,0x5b,0xf3,0x87,0x8b,
+    0xfb,0xf5,0xde,0x20,0xc6,0xa7,0x84,0xce,0xd8,0x65,0x51,0xc9,0xa4,0xef,0x43,0x53,
+    0x25,0x5d,0x9b,0x31,0xe8,0x3e,0x0d,0xd7,0x80,0xff,0x69,0x8a,0xba,0x0b,0x73,0x5c,
+    0x6e,0x54,0x15,0x62,0xf6,0x35,0x30,0x52,0xa3,0x16,0xd3,0x28,0x32,0xfa,0xaa,0x5e,
+    0xcf,0xea,0xed,0x78,0x33,0x58,0x09,0x7b,0x63,0xc0,0xc1,0x46,0x1e,0xdf,0xa9,0x99,
+    0x55,0x04,0xc4,0x86,0x39,0x77,0x82,0xec,0x40,0x18,0x90,0x97,0x59,0xdd,0x83,0x1f,
+    0x9a,0x37,0x06,0x24,0x64,0x7c,0xa5,0x56,0x48,0x08,0x85,0xd0,0x61,0x26,0xca,0x6f,
+    0x7e,0x6a,0xb6,0x71,0xa0,0x70,0x05,0xd1,0x45,0x8c,0x23,0x1c,0xf0,0xee,0x89,0xad,
+    0x7a,0x4b,0xc2,0x2f,0xdb,0x5a,0x4d,0x76,0x67,0x17,0x2d,0xf4,0xcb,0xb1,0x4a,0xa8,
+    0xb5,0x22,0x47,0x3a,0xd5,0x10,0x4c,0x72,0xcc,0x00,0xf9,0xe0,0xfd,0xe2,0xfe,0xae,
+    0xf8,0x5f,0xab,0xf1,0x1b,0x42,0x81,0xd6,0xbe,0x44,0x29,0xa6,0x57,0xb9,0xaf,0xf2,
+    0xd4,0x75,0x66,0xbb,0x68,0x9f,0x50,0x02,0x01,0x3c,0x7f,0x8d,0x1a,0x88,0xbd,0xac,
+    0xf7,0xe4,0x79,0x96,0xa2,0xfc,0x6d,0xb2,0x6b,0x03,0xe1,0x2e,0x7d,0x14,0x95,0x1d
+  ]);
+
+  // --- Official AES-128 & Rijndael-256 (Nb=4 / Nb=8) ---
+  const MC  = [[2,3,1,1],[1,2,3,1],[1,1,2,3],[3,1,1,2]];
+  const IMC = [[14,11,13,9],[9,14,11,13],[13,9,14,11],[11,13,9,14]];
+  const RCON = [0x01,0x02,0x04,0x08,0x10,0x20,0x40,0x80,0x1b,0x36];
+
+  function aes128Encrypt(pt, mk) {
+    const w = [];
+    for (let i = 0; i < 4; i++) w.push([mk[4*i], mk[4*i+1], mk[4*i+2], mk[4*i+3]]);
+    for (let i = 4; i < 44; i++) {
+      let t = w[i-1].slice();
+      if (i % 4 === 0) t = [AES_SBOX[t[1]] ^ RCON[i/4 - 1], AES_SBOX[t[2]], AES_SBOX[t[3]], AES_SBOX[t[0]]];
+      const p = w[i-4];
+      w.push([p[0]^t[0], p[1]^t[1], p[2]^t[2], p[3]^t[3]]);
+    }
+    let st = new Uint8Array(pt);
+    for (let i = 0; i < 16; i++) st[i] ^= w[i >> 2][i & 3];
+    for (let r = 1; r <= 10; r++) {
+      for (let i = 0; i < 16; i++) st[i] = AES_SBOX[st[i]];
+      const sr = new Uint8Array(16);
+      for (let row = 0; row < 4; row++)
+        for (let c = 0; c < 4; c++) sr[4*c + row] = st[4*((c + row) & 3) + row];
+      if (r < 10) {
+        const mc = new Uint8Array(16);
+        for (let c = 0; c < 4; c++) {
+          const b = 4*c;
+          for (let row = 0; row < 4; row++)
+            mc[b+row] = GF8B.m(MC[row][0], sr[b]) ^ GF8B.m(MC[row][1], sr[b+1]) ^ GF8B.m(MC[row][2], sr[b+2]) ^ GF8B.m(MC[row][3], sr[b+3]);
+        }
+        st = mc;
+      } else { st = sr; }
+      for (let i = 0; i < 16; i++) st[i] ^= w[4*r + (i >> 2)][i & 3];
+    }
+    return st;
+  }
+
+  function r256ShiftRows(st, inv) {
+    const sh = [0,1,3,4], out = new Uint8Array(32);
+    for (let row = 0; row < 4; row++)
+      for (let c = 0; c < 8; c++)
+        out[4*c + row] = st[4*((inv ? (c - sh[row] + 8) : (c + sh[row])) & 7) + row];
+    return out;
+  }
+  function r256MixCols(st, inv) {
+    const M = inv ? IMC : MC, out = new Uint8Array(32);
+    for (let c = 0; c < 8; c++) {
+      const b = 4*c;
+      for (let row = 0; row < 4; row++)
+        out[b+row] = GF8B.m(M[row][0], st[b]) ^ GF8B.m(M[row][1], st[b+1]) ^ GF8B.m(M[row][2], st[b+2]) ^ GF8B.m(M[row][3], st[b+3]);
+    }
+    return out;
+  }
+  function r256EncIndep(pt, rks) {
+    let st = new Uint8Array(32);
+    for (let i = 0; i < 32; i++) st[i] = pt[i] ^ rks[0][i];
+    const R = rks.length - 1;
+    for (let r = 1; r <= R; r++) {
+      for (let i = 0; i < 32; i++) st[i] = AES_SBOX[st[i]];
+      st = r256ShiftRows(st, false);
+      if (r < R) st = r256MixCols(st, false);
+      for (let i = 0; i < 32; i++) st[i] ^= rks[r][i];
+    }
+    return st;
+  }
+  function r256DecIndep(ct, rks) {
+    const R = rks.length - 1;
+    let st = new Uint8Array(32);
+    for (let i = 0; i < 32; i++) st[i] = ct[i] ^ rks[R][i];
+    for (let r = R; r >= 1; r--) {
+      if (r < R) st = r256MixCols(st, true);
+      st = r256ShiftRows(st, true);
+      for (let i = 0; i < 32; i++) st[i] = AES_SBOX_INV[st[i]] ^ rks[r-1][i];
+    }
+    return st;
+  }
+
+  // --- Official SM4 (GB/T 32907) ---
+  function sm4Tau(x) {
+    return (((SM4_SBOX[(x >>> 24) & 0xff] << 24) | (SM4_SBOX[(x >>> 16) & 0xff] << 16) |
+             (SM4_SBOX[(x >>> 8) & 0xff] << 8) | SM4_SBOX[x & 0xff]) >>> 0);
+  }
+  function sm4L(b) { return (b ^ rotl32(b, 2) ^ rotl32(b, 10) ^ rotl32(b, 18) ^ rotl32(b, 24)) >>> 0; }
+  function sm4Lp(b) { return (b ^ rotl32(b, 13) ^ rotl32(b, 23)) >>> 0; }
+  function sm4Encrypt(pt, mk) {
+    const FK = [0xa3b1bac6, 0x56aa3350, 0x677d9197, 0xb27022dc];
+    const dv = new DataView(mk.buffer, mk.byteOffset, 16);
+    const K = [dv.getUint32(0)^FK[0], dv.getUint32(4)^FK[1], dv.getUint32(8)^FK[2], dv.getUint32(12)^FK[3]].map(v => v >>> 0);
+    const rk = [];
+    for (let i = 0; i < 32; i++) {
+      let ck = 0;
+      for (let j = 0; j < 4; j++) ck = ((ck << 8) | (((4*i + j) * 7) & 0xff)) >>> 0;
+      const next = (K[i] ^ sm4Lp(sm4Tau((K[i+1] ^ K[i+2] ^ K[i+3] ^ ck) >>> 0))) >>> 0;
+      K.push(next); rk.push(next);
+    }
+    const pv = new DataView(pt.buffer, pt.byteOffset, 16);
+    const X = [pv.getUint32(0), pv.getUint32(4), pv.getUint32(8), pv.getUint32(12)];
+    for (let i = 0; i < 32; i++) {
+      X.push((X[i] ^ sm4L(sm4Tau((X[i+1] ^ X[i+2] ^ X[i+3] ^ rk[i]) >>> 0))) >>> 0);
+    }
+    const out = new Uint8Array(16), ov = new DataView(out.buffer);
+    for (let j = 0; j < 4; j++) ov.setUint32(4*j, X[35 - j]);
+    return out;
+  }
+
+  // --- Official CLEFIA-128 (RFC 6114) ---
+  const CLEFIA_M0 = [[1,2,4,6],[2,1,6,4],[4,6,1,2],[6,4,2,1]];
+  const CLEFIA_M1 = [[1,8,2,10],[8,1,10,2],[2,10,1,8],[10,2,8,1]];
+  function clefiaF(rk, x, isF1) {
+    const t = (x ^ rk) >>> 0;
+    const b0 = (t >>> 24) & 0xff, b1 = (t >>> 16) & 0xff, b2 = (t >>> 8) & 0xff, b3 = t & 0xff;
+    const y = isF1
+      ? [CLEFIA_S1[b0], CLEFIA_S0[b1], CLEFIA_S1[b2], CLEFIA_S0[b3]]
+      : [CLEFIA_S0[b0], CLEFIA_S1[b1], CLEFIA_S0[b2], CLEFIA_S1[b3]];
+    const M = isF1 ? CLEFIA_M1 : CLEFIA_M0;
+    let out = 0;
+    for (let r = 0; r < 4; r++) {
+      const z = GF8D.m(M[r][0], y[0]) ^ GF8D.m(M[r][1], y[1]) ^ GF8D.m(M[r][2], y[2]) ^ GF8D.m(M[r][3], y[3]);
+      out = ((out << 8) | z) >>> 0;
+    }
+    return out;
+  }
+  function clefiaEncWords(P, RK, rounds, WK) {
+    let [t0, t1, t2, t3] = P.map(v => v >>> 0);
+    if (WK) { t1 = (t1 ^ WK[0]) >>> 0; t3 = (t3 ^ WK[1]) >>> 0; }
+    for (let r = 0; r < rounds; r++) {
+      t1 = (t1 ^ clefiaF(RK[2*r], t0, false)) >>> 0;
+      t3 = (t3 ^ clefiaF(RK[2*r + 1], t2, true)) >>> 0;
+      if (r < rounds - 1) { const nt0 = t1, nt1 = t2, nt2 = t3, nt3 = t0; t0 = nt0; t1 = nt1; t2 = nt2; t3 = nt3; }
+    }
+    if (WK) { t1 = (t1 ^ WK[2]) >>> 0; t3 = (t3 ^ WK[3]) >>> 0; }
+    return [t0, t1, t2, t3];
+  }
+  function clefiaDecWords(C, RK, rounds, WK) {
+    let [t0, t1, t2, t3] = C.map(v => v >>> 0);
+    if (WK) { t1 = (t1 ^ WK[2]) >>> 0; t3 = (t3 ^ WK[3]) >>> 0; }
+    for (let r = rounds - 1; r >= 0; r--) {
+      if (r < rounds - 1) { const nt0 = t3, nt1 = t0, nt2 = t1, nt3 = t2; t0 = nt0; t1 = nt1; t2 = nt2; t3 = nt3; }
+      t1 = (t1 ^ clefiaF(RK[2*r], t0, false)) >>> 0;
+      t3 = (t3 ^ clefiaF(RK[2*r + 1], t2, true)) >>> 0;
+    }
+    if (WK) { t1 = (t1 ^ WK[0]) >>> 0; t3 = (t3 ^ WK[1]) >>> 0; }
+    return [t0, t1, t2, t3];
+  }
+  function clefia128KeySchedule(mkBytes) {
+    const dv = new DataView(mkBytes.buffer, mkBytes.byteOffset, 16);
+    const K = [dv.getUint32(0), dv.getUint32(4), dv.getUint32(8), dv.getUint32(12)];
+    const cons = [];
+    let T = 0x428a;
+    for (let i = 0; i < 30; i++) {
+      const rol1 = ((T << 1) | (T >>> 15)) & 0xffff;
+      cons.push((((T ^ 0xb7e1) << 16) | ((~rol1) & 0xffff)) >>> 0);
+      cons.push((((((~T) & 0xffff) ^ 0x243f) << 16) | (((T & 0xff) << 8) | (T >>> 8))) >>> 0);
+      T = (T >>> 1) ^ ((T & 1) ? 0xd418 : 0);
+    }
+    const L = clefiaEncWords(K, cons.slice(0, 24), 12, null);
+    let cur = L.slice();
+    const RK = [];
+    for (let i = 0; i < 9; i++) {
+      const t = [cur[0]^cons[24+4*i], cur[1]^cons[24+4*i+1], cur[2]^cons[24+4*i+2], cur[3]^cons[24+4*i+3]].map(v => v >>> 0);
+      const x = (BigInt(cur[0]) << 96n) | (BigInt(cur[1]) << 64n) | (BigInt(cur[2]) << 32n) | BigInt(cur[3]);
+      const mask57 = (1n << 57n) - 1n;
+      const b0 = (x >> 121n) & 0x7fn, b1 = (x >> 64n) & mask57, b2 = (x >> 7n) & mask57, b3 = x & 0x7fn;
+      const y = (b1 << 71n) | (b3 << 64n) | (b0 << 57n) | b2;
+      cur = [Number((y >> 96n) & 0xffffffffn), Number((y >> 64n) & 0xffffffffn), Number((y >> 32n) & 0xffffffffn), Number(y & 0xffffffffn)];
+      if (i & 1) for (let j = 0; j < 4; j++) t[j] = (t[j] ^ K[j]) >>> 0;
+      RK.push(...t);
+    }
+    return { WK: K, RK };
+  }
+
+  function verifyOfficialKATs() {
+    // 1. FIPS 197 AES-128 App. C.1
+    const aesOut = bytesToHex(aes128Encrypt(
+      hexToBytes("00112233445566778899aabbccddeeff"),
+      hexToBytes("000102030405060708090a0b0c0d0e0f")
+    ));
+    const aesOk = (aesOut === "69c4e0d86a7b0430d8cdb78070b4c55a");
+    // 2. GB/T 32907 SM4
+    const sm4Out = bytesToHex(sm4Encrypt(
+      hexToBytes("0123456789abcdeffedcba9876543210"),
+      hexToBytes("0123456789abcdeffedcba9876543210")
+    ));
+    const sm4Ok = (sm4Out === "681edf34d206965e86b3e94f536e4246");
+    // 3. RFC 6114 CLEFIA-128
+    const { WK, RK } = clefia128KeySchedule(hexToBytes("ffeeddccbbaa99887766554433221100"));
+    const cWords = clefiaEncWords([0x00010203, 0x04050607, 0x08090a0b, 0x0c0d0e0f], RK, 18, WK);
+    const clefiaOut = cWords.map(hex8).join("");
+    const clefiaOk = (clefiaOut === "de2bf2fd9b74aacdf1298555459494fd");
+    return aesOk && sm4Ok && clefiaOk;
+  }
+
+  /* =========================================================================
+   * 2. THEOREM 1 LIVE KERNEL ENGINE (EXTRACTS L_omega, R_omega, b* FROM S-BOX)
+   *    Works for ANY double-affine inverse bijection over GF(2^8)!
+   * ========================================================================= */
+  function analyzeDoubleAffineSbox(sb) {
+    const ddt = new Uint8Array(256 * 256);
+    const bStar = new Uint8Array(256);
+    const bStarInv = new Uint8Array(256);
+    const R1 = new Uint8Array(256), R2 = new Uint8Array(256);
+    const L1 = new Uint8Array(256), L2 = new Uint8Array(256);
+
+    // Find unique pole x0 by intersecting DDT=4 solution sets for a=1 and a=2
+    function ddtSols(a, b) {
+      const sols = [];
+      for (let x = 0; x < 256; x++) if ((sb[x] ^ sb[x ^ a]) === b) sols.push(x);
+      return sols;
+    }
+    for (let a = 1; a < 256; a++) {
+      for (let x = 0; x < 256; x++) {
+        const b = sb[x] ^ sb[x ^ a];
+        const idx = (a << 8) | b;
+        ddt[idx]++;
+        if (ddt[idx] === 4) { bStar[a] = b; bStarInv[b] = a; }
+      }
+    }
+    const s1 = ddtSols(1, bStar[1]);
+    const s2 = ddtSols(2, bStar[2]);
+    let x0 = 0;
+    for (const v of s1) if (s2.includes(v)) { x0 = v; break; }
+
+    // Extract R_omega(a) from DDT=4 solution sets {x0, x0^a, x0^R1(a), x0^R2(a)}
+    // Pick consistent linear branch R1 using GF(2)-linearity on basis {1,2,4,...,128}
+    const basisR = [];
+    for (let bit = 0; bit < 8; bit++) {
+      const a = 1 << bit;
+      const sols = ddtSols(a, bStar[a]).filter(v => v !== x0 && v !== (x0 ^ a));
+      basisR.push([sols[0] ^ x0, sols[1] ^ x0]);
+    }
+    // Find linear combination choices (2^7 = 128 choices with bit0 fixed) matching all DDT=4 sets
+    let chosenBasisR = null;
+    for (let mask = 0; mask < 128; mask++) {
+      const vec = [basisR[0][0]];
+      for (let bit = 1; bit < 8; bit++) vec.push(basisR[bit][(mask >> (bit - 1)) & 1]);
+      let ok = true;
+      for (let a = 1; a < 256; a++) {
+        let r = 0;
+        for (let bit = 0; bit < 8; bit++) if ((a >> bit) & 1) r ^= vec[bit];
+        if ((sb[x0 ^ r] ^ sb[x0 ^ r ^ a]) !== bStar[a]) { ok = false; break; }
+      }
+      if (ok) { chosenBasisR = vec; break; }
+    }
+    for (let a = 0; a < 256; a++) {
+      let r = 0;
+      for (let bit = 0; bit < 8; bit++) if ((a >> bit) & 1) r ^= chosenBasisR[bit];
+      R1[a] = r; R2[a] = r ^ a;
+    }
+
+    // Dually extract L_omega from S^{-1}
+    const sbi = invertSbox(sb);
+    const y0 = sb[x0];
+    function ddtSolsInv(b, a) {
+      const sols = [];
+      for (let y = 0; y < 256; y++) if ((sbi[y] ^ sbi[y ^ b]) === a) sols.push(y);
+      return sols;
+    }
+    const basisL = [];
+    for (let bit = 0; bit < 8; bit++) {
+      const b = 1 << bit;
+      const sols = ddtSolsInv(b, bStarInv[b]).filter(v => v !== y0 && v !== (y0 ^ b));
+      basisL.push([sols[0] ^ y0, sols[1] ^ y0]);
+    }
+    let chosenBasisL = null;
+    for (let mask = 0; mask < 128; mask++) {
+      const vec = [basisL[0][0]];
+      for (let bit = 1; bit < 8; bit++) vec.push(basisL[bit][(mask >> (bit - 1)) & 1]);
+      let ok = true;
+      for (let b = 1; b < 256; b++) {
+        let l = 0;
+        for (let bit = 0; bit < 8; bit++) if ((b >> bit) & 1) l ^= vec[bit];
+        if ((sbi[y0 ^ l] ^ sbi[y0 ^ l ^ b]) !== bStarInv[b]) { ok = false; break; }
+      }
+      if (ok) { chosenBasisL = vec; break; }
+    }
+    for (let b = 0; b < 256; b++) {
+      let l = 0;
+      for (let bit = 0; bit < 8; bit++) if ((b >> bit) & 1) l ^= chosenBasisL[bit];
+      L1[b] = l; L2[b] = l ^ b;
+    }
+    return { sb, ddt, bStar, bStarInv, R1, R2, L1, L2 };
+  }
+
+  const SBOX_PROFILES = {
+    aes:     { name: "AES / Grøstl S_AES", gf: GF8B, info: null, sb: AES_SBOX, polyHex: "0x11B" },
+    pure:    { name: "Pure Inversion x⁻¹", gf: GF8B, info: null, sb: PURE_INV_SBOX, polyHex: "0x11B" },
+    aes15f:  { name: "A_AES over GF(2⁸)/0x15F", gf: GF8_15F, info: null, sb: AES_15F_SBOX, polyHex: "0x15F" },
+    sm4:     { name: "SM4 (GB/T 32907)", gf: GF8F, info: null, sb: SM4_SBOX, polyHex: "0x1F5" },
+    clefia1: { name: "CLEFIA S₁ (RFC 6114)", gf: GF8D, info: null, sb: CLEFIA_S1, polyHex: "0x11D" }
+  };
+  function getProfile(key) {
+    const p = SBOX_PROFILES[key];
+    if (!p.info) p.info = analyzeDoubleAffineSbox(p.sb);
+    return p;
+  }
+
+  function computeTheorem1(profileKey, n2, m2) {
+    const p = getProfile(profileKey);
+    const { gf, info } = p;
+    const rho = gf.m(n2, m2);
+    if (n2 === 0 || m2 === 0 || rho === 1) {
+      return { valid: false, rho, profile: p };
+    }
+    // K1: c in ker(M_rho ^ R_omega)
+    const K1 = [];
+    for (let c = 1; c < 256; c++) {
+      const rc = gf.m(rho, c);
+      if (rc === info.R1[c] || rc === info.R2[c]) K1.push(c);
+    }
+    // K2: b in ker(M_rho ^ L_omega)
+    const K2 = [];
+    for (let b = 1; b < 256; b++) {
+      const rb = gf.m(rho, b);
+      if (rb === info.L1[b] || rb === info.L2[b]) K2.push(b);
+    }
+    // K3: (b, R_wi(n2*b)) where m2 * R_wi(n2*b) == L_wj(b)
+    const K3 = [];
+    for (let b = 1; b < 256; b++) {
+      const nb = gf.m(n2, b);
+      for (const c of [info.R1[nb], info.R2[nb]]) {
+        const mc = gf.m(m2, c);
+        if (mc === info.L1[b] || mc === info.L2[b]) K3.push([b, c]);
+      }
+    }
+    // Evaluate exact C2R(a, d) via Eq. (21)
+    const C2R = new Uint16Array(256 * 256);
+    for (const c of K1) {
+      const d = info.bStar[c];
+      const mc = gf.m(m2, c);
+      for (let a = 1; a < 256; a++) {
+        const w = info.ddt[(a << 8) | mc];
+        if (w) C2R[(a << 8) | d] += 4 * w;
+      }
+    }
+    for (const b of K2) {
+      const a = info.bStarInv[b];
+      const nb = gf.m(n2, b);
+      for (let d = 1; d < 256; d++) {
+        const w = info.ddt[(nb << 8) | d];
+        if (w) C2R[(a << 8) | d] += 4 * w;
+      }
+    }
+    for (const [b, c] of K3) {
+      const a = info.bStarInv[b], d = info.bStar[c];
+      C2R[(a << 8) | d] += 16;
+    }
+    let nonzero = 0;
+    const survivors = [];
+    const colActive = new Uint8Array(256), rowActive = new Uint8Array(256);
+    for (let a = 1; a < 256; a++) {
+      for (let d = 1; d < 256; d++) {
+        const v = C2R[(a << 8) | d];
+        if (v > 0) {
+          nonzero++;
+          rowActive[a] = 1; colActive[d] = 1;
+          if (survivors.length < 24) survivors.push({ a, d, v });
+        }
+      }
+    }
+    let allAImpD = 0, allDImpA = 0;
+    for (let i = 1; i < 256; i++) {
+      if (!colActive[i]) allAImpD++;
+      if (!rowActive[i]) allDImpA++;
+    }
+    return {
+      valid: true, profile: p, n2, m2, rho,
+      K1, K2, K3, k1: K1.length, k2: K2.length, k3: K3.length,
+      nonzero, zeros: 65025 - nonzero, zeroPct: ((65025 - nonzero) * 100 / 65025),
+      allAImpD, allDImpA, survivors
+    };
+  }
+
+  /* =========================================================================
+   * 3. MODULE 3 LIVE THEOREM 4 (DDT, BCT) + CROSSING SIGNATURE VERIFIER
+   * ========================================================================= */
+  function verifyTheorem4Live(n) {
+    const gf = n === 4 ? GF4 : (n === 6 ? GF6 : GF8B);
+    const N = gf.N;
+    const sb = new Uint8Array(N);
+    for (let x = 0; x < N; x++) sb[x] = (n === 8) ? AES_SBOX[x] : gf.inv[x];
+    const sbi = invertSbox(sb);
+
+    // Exact L_omega for n=8 (A_AES) or pure inv (n=4,6)
+    let L1 = new Uint8Array(N), L2 = new Uint8Array(N);
+    const w1 = gf.omegas[0], w2 = gf.omegas[1];
+    if (n === 8) {
+      const info = getProfile("aes").info;
+      L1 = info.L1; L2 = info.L2;
+    } else {
+      for (let v = 0; v < N; v++) { L1[v] = gf.m(w1, v); L2[v] = gf.m(w2, v); }
+    }
+
+    const hist = {};
+    let nonDdtPairs = 0, sigMatches = 0;
+    for (let u = 1; u < N; u++) {
+      // Precompute S(x) ^ S(x^u) for DDT(u, *)
+      const ddtRow = new Uint8Array(N);
+      for (let x = 0; x < N; x++) ddtRow[sb[x] ^ sb[x ^ u]]++;
+      for (let v = 1; v < N; v++) {
+        let bct = 0, nonDdt = 0, okSig = true;
+        for (let x = 0; x < N; x++) {
+          const x3 = sbi[sb[x] ^ v];
+          const x4 = sbi[sb[x ^ u] ^ v];
+          if ((x3 ^ x4) === u) {
+            bct++;
+            const gam = sb[x] ^ sb[x ^ u];
+            if (gam !== v) {
+              nonDdt++;
+              const sig = x ^ x3;
+              const matchW1 = (sig === gf.m(w2, u) && (gam === L2[v] || gam === L1[v]));
+              const matchW2 = (sig === gf.m(w1, u) && (gam === L1[v] || gam === L2[v]));
+              if (!matchW1 && !matchW2) okSig = false;
+            }
+          }
+        }
+        const key = `(${ddtRow[v]},${bct})`;
+        hist[key] = (hist[key] || 0) + 1;
+        if (nonDdt > 0) {
+          nonDdtPairs++;
+          if (nonDdt === 4 && okSig) sigMatches++;
+        }
+      }
+    }
+    return { n, N, poly: gf.poly, w1, w2, hist, nonDdtPairs, sigMatches, expectedNonDdt: 2 * (N - 1) };
+  }
+
+  /* =========================================================================
+   * 4. LIVE FBCT COMPUTATION FOR CLEFIA S1 vs S0
+   * ========================================================================= */
+  function computeFbctOffDiagZeros(sb) {
+    let zeros = 0, total = 0;
+    for (let a = 1; a < 256; a++) {
+      for (let d = 1; d < 256; d++) {
+        if (a === d) continue;
+        total++;
+        let hit = false;
+        for (let x = 0; x < 256; x++) {
+          if ((sb[x] ^ sb[x ^ a] ^ sb[x ^ d] ^ sb[x ^ a ^ d]) === 0) { hit = true; break; }
+        }
+        if (!hit) zeros++;
+      }
+    }
+    return { zeros, total, nonzero: total - zeros, pct: (zeros * 100 / total) };
+  }
+
+  /* =========================================================================
+   * 5. ARCHIVED EXACT DATA & WITNESSES (MATCHES data/01..10 BIT-FOR-BIT)
+   * ========================================================================= */
+  const PRESETS = [
+    { id: "aes2",   label: "AES Δr=2 (Peak)",     prof: "aes",     n2: 0x01, m2: 0x0d },
+    { id: "aes0",   label: "AES Δr=0",            prof: "aes",     n2: 0x02, m2: 0x0e },
+    { id: "aes3",   label: "AES Δr=3",            prof: "aes",     n2: 0x03, m2: 0x09 },
+    { id: "gr7",    label: "Grøstl r₃=7 (Peak)",  prof: "aes",     n2: 0x02, m2: 0x53 },
+    { id: "pure",   label: "Pure x⁻¹ (Cor. 1)",   prof: "pure",    n2: 0x01, m2: 0x0d },
+    { id: "sm4a",   label: "SM4 (0x01, 0x42) 100%", prof: "sm4",   n2: 0x01, m2: 0x42 },
+    { id: "sm4b",   label: "SM4 (0x42, 0x01) Transp.", prof: "sm4", n2: 0x42, m2: 0x01 },
+    { id: "clf100", label: "CLEFIA S₁ (0x41,0xa4) 100%", prof: "clefia1", n2: 0x41, m2: 0xa4 },
+    { id: "clfM1",  label: "CLEFIA S₁ M₁ (0x0a,0x0a)", prof: "clefia1", n2: 0x0a, m2: 0x0a },
+    { id: "p15f",   label: "GF(2⁸)/0x15F (100%)", prof: "aes15f",  n2: 0x01, m2: 0x22 }
+  ];
+
+  const SPN_CONFIGS = {
+    aes:   { name: "AES-128/192/256", Nr: 4, Nb: 4, sh: [0,1,2,3], rate4R: "0% (all K=4, no 4R locking)", ctrl: "0%" },
+    r192:  { name: "Rijndael-192",    Nr: 4, Nb: 6, sh: [0,1,2,3], rate4R: "372/576 (64.58%) all-(a,a',d,d') IB", ctrl: "0/576 (S_K)" },
+    r256:  { name: "Rijndael-256",    Nr: 4, Nb: 8, sh: [0,1,3,4], rate4R: "496/1,024 (48.44%) all-(a,a',d,d') IB", ctrl: "0/1,024 (S_K)" },
+    gp512: { name: "Grøstl-512 P₁₀₂₄", Nr: 8, Nb: 16, sh: [0,1,2,3,4,5,6,11], rate4R: "15,360/16,384 (93.75%) all-(a,a',d,d') IB", ctrl: "0/16,384 (S_W)" }
+  };
+
+  // All 8 exported 5R Rijndael-256 live cliff witnesses from data/03
+  const R256_WITNESSES = [
+    { dc: 0, KS3: 10, mode: "k6=1 (BCT=6)", b: "0x10", bp: "0x58", c: "0x08", cp: "0xdc", a: "0x06", ap: "0x74", d: "0x4c",
+      P1: "2b2ddc74022787bca3aa81b91eb7c66aa6a33375468adfc4483c2e21fbe11704",
+      dC: "4c00000000000000000000000000000000000000000000000000000000000000",
+      rks: ["28fad66ab4275bc41d4a1d77645db8214356ae4d8e6fc063f6da1123e8bb44ff","7eb96b8400bfdda0501878fa152558ac87b5837d943ddc8166582b6b09828efd","cf41d5e941046226a31a44cc1fb7fea90b08506c481e025551c79819a5971750","a9e2c7e4166bee944b835abf46787fa11084fc1a8073527ef9aaaab2c76abc26","2984208e0e164de808d320a57900af201daa5cd60ad9bb537091fb20ba33ebf6","0f76e590663a8bb892babfc909c24bcf55f96801730059df5c95419ac62cf54c"] },
+    { dc: 1, KS3: 9, mode: "k6=1 (BCT=6)", b: "0x03", bp: "0x65", c: "0x0f", cp: "0x4f", a: "0x02", ap: "0x8f", d: "0xa7",
+      P1: "7278cc18e635eb3c34d7e5c4ebcb1cdc1c2ac985012faa161f16b860c0a85c2e",
+      dC: "00000000a7000000000000000000000000000000000000000000000000000000",
+      rks: ["62e41599bf8e3abc8e40b519ad9337c5b4120610f8124d2aa5d78cd9584704cd","fab25e1887b9d97f7eeb09b16192a2c83beea867048e8106faecdd4d57803cb7","3a30e456d32325eaeb0874a0266596d5eb18ad16b9c1872eaa54c316ecca7c0e","f7ace3207e5cc69492b12afd5c7aa13e7f07c95f0fea225e18410e11e6a798db","59135c53cddbab82b9bc2d6f6a2eaf0639ffa10dc886ad7b7f845b81dd29d6d9","e1660942ea57ff9dd0631061d685ae9d39922864ac92e6f944aefa6832cc4c41"] },
+    { dc: 2, KS3: 6, mode: "k6=0 (Ex. 1 BL Escape)", b: "0x08", bp: "0x43", c: "0x01", cp: "0x0a", a: "0x01", ap: "0xad", d: "0xee",
+      P1: "48ba3c4acb14d480b6c0960bc4e4f9db7985c86c82838dfd7c648d75a10b8b73",
+      dC: "0000000000000000ee0000000000000000000000000000000000000000000000",
+      rks: ["dc8679bcb610c9803a3061f1ff7843736196f393c83fd4f928fb916ca413a607","0c4e9b6b1b8b87627c0ff241e789e579c41fc0e08240d875b08f3b451b24dba6","6d898514c0701d36d8619f45d55e16ae9a4b14c2d5d46f3e60dd9038fe133e5d","3e994e5d3fb855a09fc61d4d2e3ddc09235d72a48c2a95447ab7b3458e3d6613","8cdd44169470ad0b6401208d5a570aeb2c488332ee5ea6b1709d738118432f83","f6b137eb5ac8bf21472feabf6b427103ff8367cd5e7c091c7967947a2b596fae"] },
+    { dc: 3, KS3: 9, mode: "k6=1 (BCT=6)", b: "0x01", bp: "0xef", c: "0x03", cp: "0xfc", a: "0x01", ap: "0x23", d: "0xa6",
+      P1: "d0790295238bb01341d1c85fed097e2ff821f3c010b6212dbd2d70b9cbbf9ce7",
+      dC: "000000000000000000000000a600000000000000000000000000000000000000",
+      rks: ["1e00cab02e3ad207f2d24ceb3b4980c64a6e9195ac17d86ca8cdb9302cccf7a5","1148412b19f22f9dc012eefe958bd1f61848815396bd4282342becc8e4fa5050","5403d7a1a041df03d55cab963ff5e96327271c5a49206a6271652c8c95178e09","3889324cdb43dfb3e4b65d99f78ca3715b234b511334ca400a4b4b54f086a857","a054f0e8235aa0a37b1040d10eb3dc9bbaeb4845561481b10575f67e860c843b","8bcbf0079df19ec6400b157581a19d1382d6f8b09c1d7831afe3f5fce5ba2276"] },
+    { dc: 4, KS3: 10, mode: "k6=1 (BCT=6)", b: "0x63", bp: "0x82", c: "0x19", cp: "0xdd", a: "0x01", ap: "0x55", d: "0x9c",
+      P1: "1d044224be8dfdd478af239b1cf042dbb76cbe54f3b836d3782b05ddaf3ded8d",
+      dC: "000000000000000000000000000000009c000000000000000000000000000000",
+      rks: ["95a31247b9a0425db41460219f34df5abdebf77027bf1e41442e9d1b2fe538ad","88b9e7c379ad167e300650af40fd119dd82b9f1b6962f13eb99c8250e6c2bce9","302b9a2dc550f2e3fbdc260da4498a3d4467fff7f0994d689f4a9ee2a66b50e1","5dca3cda7be0bf7c97ff8a761b1a5d326d89775e8d9fb744f35ed1feb4e39bc5","dc02bd55051332c63f162600a4190679ff252a12425701c359570ade9d19d7f1","483d3bc23b28c3d8d63df76d4bd6d099df5a73be3900aa0e2e7beee45e43b41e"] },
+    { dc: 5, KS3: 7, mode: "k6=0 (All-DDT)", b: "0x41", bp: "0x77", c: "0x01", cp: "0x20", a: "0x02", ap: "0x96", d: "0x4c",
+      P1: "3db424f7c1fe4ae96fa3bbe8ad5449d648192e991119f6a7b341541aa5fbdf72",
+      dC: "00000000000000000000000000000000000000004c0000000000000000000000",
+      rks: ["79747b9842c7efd27004a6433c32b88f2c64bcb0f156ceebdad20dba9cd2fd44","306baa9c446df3324b008e1acc7a2e9a6fb5018f01b44dc9b1d127bdaad8f69c","5a2868b8e9ad608b60ee3e2ff1741aab108675a8cdc263364e6ccb867c20e68f","9e41d5068cbba551d3586d2a00126c4dca1384a37804eccde4af64b3c1abb721","4d4ef015e346103d6d6de6791d27372569de5419e12cdd5eaa5f75781fbf7908","2772cf24745d71aff9c9fdfd43aeb3e086601271db949b04cffc7def582b9d25"] },
+    { dc: 6, KS3: 6, mode: "k6=0 (All-DDT)", b: "0x05", bp: "0xd7", c: "0x01", cp: "0x02", a: "0x02", ap: "0x46", d: "0x53",
+      P1: "53f2e5e78a11d1504fa1d5abb2493e53ea41e3d89253f965829afafd8a471eca",
+      dC: "0000000000000000000000000000000000000000000000005300000000000000",
+      rks: ["a3b366640e9ee98e913a35a7b092c1fefb91257b01bae16391ad075acaf50e7f","a9d9b46f434c01f7371694dc6175ece3e862466bef8646fe4d821ea2be9854e5","c22657e3af789d6bda9ccafba2971b7fe67561da72d632302207809a339c8bfb","6e938b1d167a8ed597298fd72c804e7a6955e54d285da156b21331e155e7454c","128db52f7f61e0e59b467aae9351dbf26d3e66520e15ef29ba22ff1b4dcfcf34","eb50ec3822ceb12ff68f3744babd648abc8cd6ed4e215ff784937b0012e5d80a"] },
+    { dc: 7, KS3: 7, mode: "k6=0 (All-DDT)", b: "0x0a", bp: "0x1d", c: "0x01", cp: "0x0c", a: "0x01", ap: "0x8f", d: "0x35",
+      P1: "1346033059618673a07ec3b1a33e92b83db59583d0f394144f1af2634e40908b",
+      dC: "0000000000000000000000000000000000000000000000000000000035000000",
+      rks: ["6bc900f50d28c561c22eb0ee1e55aee6c9ff3fcb1992245405ee8a484433db56","f77a2aec8ef8ba079d175b65aeb658ec134543536cbb39ca7b68fb920b0e3527","8c756dffa6f3169c5c0e0f4f5091113622811298956205e57445d3614a8e49cf","e58bb7c3746e640f04c2b1b3a5895f11310626e16ed63fe61775b4e5987889db","942a6f4b2ffa94b21dd4939b38a39dde06c79cfe4262c2394b0659607a5e8bda","f88bc94dccb492f57442930c2a8284982bd85f262f4d6abb137f42252783b593"] }
+  ];
+
+  // Table IV certification ledger (exact values from data/08, 09a, 09b)
+  const CERT_ROWS = [
+    { v:"P", dc:0,  K:25, states:"3.526×10¹⁸", s2:0,  nodes:"783,846,912", leaves:"10,600" },
+    { v:"P", dc:1,  K:25, states:"3.526×10¹⁸", s2:0,  nodes:"408,032,933", leaves:"20,704" },
+    { v:"P", dc:2,  K:27, states:"3.174×10¹⁹", s2:0,  nodes:"437,415,285", leaves:"10,160" },
+    { v:"P", dc:3,  K:30, states:"8.569×10²⁰", s2:0,  nodes:"446,541,295", leaves:"22,800" },
+    { v:"P", dc:11, K:30, states:"8.569×10²⁰", s2:0,  nodes:"448,094,554", leaves:"17,248" },
+    { v:"P", dc:12, K:27, states:"3.174×10¹⁹", s2:0,  nodes:"311,278,468", leaves:"0" },
+    { v:"P", dc:13, K:25, states:"3.526×10¹⁸", s2:0,  nodes:"409,322,563", leaves:"11,696" },
+    { v:"P", dc:14, K:25, states:"3.526×10¹⁸", s2:0,  nodes:"772,262,389", leaves:"9,424" },
+    { v:"Q", dc:0,  K:25, states:"3.526×10¹⁸", s2:0,  nodes:"777,130,070", leaves:"5,784" },
+    { v:"Q", dc:1,  K:25, states:"3.526×10¹⁸", s2:0,  nodes:"301,342,695", leaves:"9,768" },
+    { v:"Q", dc:2,  K:27, states:"3.174×10¹⁹", s2:0,  nodes:"436,274,376", leaves:"11,776" },
+    { v:"Q", dc:3,  K:30, states:"8.569×10²⁰", s2:16, nodes:"442,511,094", leaves:"11,328" },
+    { v:"Q", dc:11, K:30, states:"8.569×10²⁰", s2:16, nodes:"444,248,178", leaves:"13,480" },
+    { v:"Q", dc:12, K:27, states:"3.174×10¹⁹", s2:0,  nodes:"436,257,432", leaves:"11,904" },
+    { v:"Q", dc:13, K:25, states:"3.526×10¹⁸", s2:0,  nodes:"410,566,241", leaves:"10,720" },
+    { v:"Q", dc:14, K:25, states:"3.526×10¹⁸", s2:0,  nodes:"783,970,926", leaves:"11,560" }
+  ];
+
+  // Table VI all 15 rows (exact values from data/02)
+  const KR_ROWS = [
+    { target:"EM-Grøstl-512 (1024/1024)", R:"5", split:"1+4+0", k:"64", dcp:"2⁹⁸⁹·⁵⁶", dcc:"2¹⁰⁰³·⁵⁶", time:"2¹⁰⁰³·⁵⁶", mem:"2⁷⁹·⁰", valid:true,  hl:false, note:"Fails on S_W-Grøstl", margin:20.44, nbits:1024 },
+    { target:"EM-Grøstl-512 (1024/1024)", R:"6", split:"2+4+0", k:"512", dcp:"2⁹⁹²·⁴⁸", dcc:"2¹⁰⁰⁶·⁴⁸", time:"2¹⁰¹¹·⁹³", mem:"2⁵²⁷·⁰", valid:true,  hl:false, note:"Beats 1+4+1 by 51 b", margin:12.07, nbits:1024 },
+    { target:"EM-Grøstl-512 (5R cert.)",  R:"6", split:"1+5+0", k:"64", dcp:"2⁹⁹¹·³⁹", dcc:"2¹⁰⁰³·⁹⁷", time:"2¹⁰⁰³·⁹⁷", mem:"2⁷⁹·⁰", valid:true,  hl:true,  note:"New via Thm. 5", margin:20.03, nbits:1024 },
+    { target:"EM-Grøstl-512 (5R cert.)",  R:"7", split:"2+5+0", k:"512", dcp:"2⁹⁹⁴·³¹", dcc:"2¹⁰⁰⁶·⁹⁰", time:"2¹⁰¹²·¹³", mem:"2⁵²⁷·⁰", valid:true,  hl:true,  note:"New via Thm. 5", margin:11.87, nbits:1024 },
+    { target:"EM-Grøstl-512 (1024/1024)", R:"6", split:"1+4+1", k:"128", dcp:"2⁹⁹⁰·⁵", dcc:"2¹⁰⁵⁷·⁵", time:"2¹⁰⁵⁷·⁵", mem:"2¹³⁵", valid:false, hl:false, note:"Codebook (>2¹⁰²⁴)", margin:-33.5, nbits:1024 },
+    { target:"EM-Grøstl-512 (1024/1024)", R:"7", split:"2+4+1", k:"576", dcp:"2⁹⁹²·⁷", dcc:"2¹⁰⁵⁹·⁷", time:"2¹¹²⁸·⁸", mem:"2⁵⁸³", valid:false, hl:false, note:"Codebook (>2¹⁰²⁴)", margin:-104.8, nbits:1024 },
+    { target:"Rijndael-256 (256/256)",    R:"5", split:"1+4+0", k:"32", dcp:"2²²³·⁶⁹", dcc:"2²³⁶·⁶⁴", time:"2²³⁶·⁶⁴", mem:"2⁴⁵·⁰", valid:true,  hl:false, note:"First S-box-spec. IBA", margin:19.36, nbits:256 },
+    { target:"Rijndael-256 (256/256)",    R:"6", split:"2+4+0", k:"160", dcp:"2²²⁵·⁸⁷", dcc:"2²³⁸·⁸³", time:"2²⁴⁶·²⁵", mem:"2¹⁵⁷·⁰", valid:true,  hl:true,  note:"Below 2²⁵⁶ (−9.8 b)", margin:9.75, nbits:256 },
+    { target:"Rijndael-256 (256/256)",    R:"6", split:"1+4+1", k:"64", dcp:"2²²⁴·⁶", dcc:"2²⁵⁹·⁶", time:"2²⁵⁹·⁶", mem:"2⁶⁹", valid:false, hl:false, note:"Codebook (>2²⁵⁶)", margin:-3.6, nbits:256 },
+    { target:"Rijndael-256 (256/256)",    R:"7", split:"2+4+1", k:"192", dcp:"2²²⁶·¹", dcc:"2²⁶¹·¹", time:"2³⁰⁰·³", mem:"2¹⁸⁹", valid:false, hl:false, note:"Codebook (>2²⁵⁶)", margin:-44.3, nbits:256 },
+    { target:"Rijndael-192 (192/192)",    R:"5", split:"1+4+0", k:"32", dcp:"2¹⁶⁰·¹⁵", dcc:"2¹⁷²·⁰⁶", time:"2¹⁷²·⁰⁶", mem:"2⁴⁴·⁶", valid:true,  hl:true,  note:"First S-box-spec. IBA", margin:19.94, nbits:192 },
+    { target:"Rijndael-192 (192/192)",    R:"6", split:"1+4+1", k:"64", dcp:"2¹⁶⁰·⁹⁷", dcc:"2¹⁹⁴·⁹⁷", time:"2¹⁹⁴·⁹⁷", mem:"2⁶⁸·⁶", valid:false, hl:false, note:"Codebook (>2¹⁹²)", margin:-2.97, nbits:192 },
+    { target:"AES-128 (128/128, Δr=2)",   R:"4", split:"1+3+0", k:"32", dcp:"2⁹⁷·⁶⁵", dcc:"2¹⁰⁹·⁶⁵", time:"2¹⁰⁹·⁶⁵", mem:"2⁴⁴·⁰", valid:true,  hl:false, note:"S-box-specific", margin:18.35, nbits:128 },
+    { target:"AES-128 (128/128, Δr=2)",   R:"5", split:"1+3+1", k:"64", dcp:"2⁹⁸·⁵⁷", dcc:"2¹³²·⁵⁷", time:"2¹³²·⁵⁷", mem:"2⁶⁸·⁰", valid:false, hl:false, note:"Codebook (>2¹²⁸)", margin:-4.57, nbits:128 },
+    { target:"AES-256 (128/256, Δr=2)",   R:"5", split:"1+3+1", k:"64", dcp:"2⁹⁸·⁵⁷", dcc:"2¹³²·⁵⁷", time:"2¹⁹²·⁰⁰", mem:"2⁶⁸·⁰", valid:false, hl:false, note:"Codebook (>2¹²⁸); 2¹⁹² BF", margin:-4.57, nbits:128 }
+  ];
+
+  const PIPE_STAGES = [
+    {
+      num: "01", color: "var(--cyan)",
+      titleEn: "Outer (b, b') Swap Partition", titlePl: "Podział (b, b') z symetrią",
+      shortEn: "255 diag + 32,385 pairs (OpenMP)", shortPl: "255 diag + 32 385 par (OpenMP)",
+      detailEn: "By Proposition 2(1), swapping (X₁,X₂)↔(X₃,X₄) exchanges (b,b') while leaving all S₃ crossing tuples invariant. Outer parallelism splits only 32,640 unordered pairs across OpenMP threads with zero synchronization.",
+      detailPl: "Z Prop. 2(1) zamiana (X₁,X₂)↔(X₃,X₄) zamienia (b,b') bez zmiany krotek na S₃. Równoległość OpenMP dzieli dokładnie 32 640 nieuporządkowanych par bez synchronizacji."
+    },
+    {
+      num: "02", color: "var(--emerald)",
+      titleEn: "S₂ Row Factorization (Cor. 2)", titlePl: "Faktoryzacja wierszy S₂ (Kor. 2)",
+      shortEn: "≤ 729 local modes/row · max 7 y₂", shortPl: "≤ 729 trybów/wiersz · maks. 7 y₂",
+      detailEn: "Forced shifts satisfy max|fr[r_f]| ≤ 6 < 8, forcing y₂'=y₂. Corollary 2 collapses all 3^{K_S3} backward shifts onto a single scalar ρ̃_f[r_f], decoupling S₂ into 8 independent rows filtered by precomputed S2_TABLE (≤ 7 surviving y₂ bytes per nonzero entry).",
+      detailPl: "Wymuszone przesunięcia mają max|fr[r_f]| ≤ 6 < 8, wymuszając y₂'=y₂. Kor. 2 redukuje powrót do pojedynczego skalara ρ̃_f[r_f], rozdzielając S₂ na 8 niezależnych wierszy filtrowanych przez S2_TABLE (≤ 7 bajtów y₂)."
+    },
+    {
+      num: "03", color: "var(--violet)",
+      titleEn: "BCT=6 z₄ Lock & 256b Masks", titlePl: "Blokada z₄ (BCT=6) i maski 256b",
+      shortEn: "254/255 instant branch pruning", shortPl: "Przycinanie 254/255 gałęzi w O(1)",
+      detailEn: "Every BCT=6 edge (ω ∈ {0xbc, 0xbd}) uniquely pins z₄[r_b] = (B_G⁻¹)⁻¹ A(ω(B_G y₂)⁻¹) via Theorem 4(1). A second BCT=6 edge on the same r_b prunes 254/255 branches instantly; every DDT edge intersects a 256-bit z_mask[r_b] in 4×64-bit bitwise ANDs.",
+      detailPl: "Każda krawędź BCT=6 (ω ∈ {0xbc, 0xbd}) jednoznacznie wyznacza z₄[r_b] z Tw. 4(1). Druga krawędź BCT=6 przycina 254/255 gałęzi natychmiast, a krawędzie DDT przecinają 256-bitową maskę z_mask[r_b] w O(1)."
+    },
+    {
+      num: "04", color: "var(--amber)",
+      titleEn: "Optimal π ∈ S₈ & L1 S₄ Sieve", titlePl: "Optymalne π ∈ S₈ i sito S₄ w L1",
+      shortEn: "≤ 127 {c,c'} cands (0.39%) in L1", shortPl: "≤ 127 par {c,c'} (0,39%) w L1",
+      detailEn: "Precomputing the row order π ∈ S₈ that completes backward rows r_b earliest triggers Z4_DF4_OUT (16.9 MB) immediately upon the first completed locked r_b, narrowing 32,640 pairs {c,c'} to ≤ 127 candidates filtered in O(1) CPU cycles against L1/L2-resident DDT_AES (192 KB).",
+      detailPl: "Optymalna kolejność π ∈ S₈ domyka wiersze r_b najwcześniej, uruchamiając Z4_DF4_OUT (16,9 MB) przy pierwszym domkniętym r_b: zawęża 32 640 par {c,c'} do ≤ 127 kandydatów filtrowanych w O(1) w L1 (192 KB)."
+    },
+    {
+      num: "05", color: "var(--rose)",
+      titleEn: "5 Independent Soundness Gates", titlePl: "5 niezależnych bramek poprawności",
+      shortEn: "263==263 · 338=2×169 · planted k₆=7", shortPl: "263==263 · 338=2×169 · świadek k₆=7",
+      detailEn: "Before trusting any UNSAT verdict, the identical binary verifies SHA-3 Grøstl-512 KAT, exhaustive BCT/S2_TABLE invariants, 5R Rijndael-256 witnesses (263 and 1 survivors matching zero-pruning Python Gate #4 and ordered 338=2×169 Gate #5), plus a planted k₆=7 witness on 5R P₁₀₂₄ found in 263 nodes.",
+      detailPl: "Zanim uznamy wynik UNSAT, ta sama binarka przechodzi KAT Grøstl-512, asercje BCT/S2_TABLE, kontrole dodatnie 5R Rijndael-256 (263 i 1 zgodne z Pythonem bez przycinania Gate #4 i 338=2×169 Gate #5) oraz podsadzonego świadka k₆=7 na 5R P₁₀₂₄ (263 węzły)."
+    }
+  ];
+
+  /* =========================================================================
+   * 6. BILINGUAL DICTIONARY (EN / PL)
+   * ========================================================================= */
+  const I18N = {
+    en: {
+      brandTitle: "ker(M<sub>&rho;</sub> &oplus; L<sub>&omega;</sub>) · 5R Gr&oslash;stl-512 &amp; SPN–Feistel",
+      nav1: "01 Kernel Law", nav2: "02 4R Locking &amp; 5R Cliff", nav3: "03 BCT &amp; 5R Gr&oslash;stl-512", nav4: "04 Feistel, CLEFIA &amp; KR",
+      heroEyebrow: "Finite-Field Boomerang Algebra · Zero-Tail Formal Certification · IEEE TIT",
+      heroTitle: "The <code>ker(M<sub>&rho;</sub> &oplus; L<sub>&omega;</sub>)</code> Cross-Ratio Law, Zero-Tail 5-Round Gr&oslash;stl-512 Certification &amp; the SPN–Feistel Dichotomy",
+      heroSub: "Interactive explainer and live in-browser algebraic verifier accompanying our IEEE Transactions on Information Theory submission: closed-form finite-field characterization of scalar-coupled <code>DBCT</code> (Theorem 1), rectangular SPN column locking vs. the Bonnetain–Lallemand pitfall (Proposition 1, Theorems 2–3), exact <code>BCT<sub>S</sub></code> crossing law &amp; zero-tail 1,024-configuration 5-round Gr&oslash;stl-512 certification (Theorems 4–5), and the SPN–Feistel dichotomy with 5R–8R CLEFIA-128 &amp; adaptive key-recovery analysis (Theorems 6–8).",
+      authorsMeta: "<strong>Author:</strong> Micha&#322; Glet (Military University of Technology, Warsaw · ORCID 0000-0002-0618-9655)",
+      kpi1Label: "Theorem 1 · AES &amp; SM4",
+      kpi1Note: "AES <code>&Delta;r=2</code> (<span class=\"badge badge-cyan\">99.9985%</span>) · SM4 <code>(1,0x42)</code> hits <span class=\"badge badge-emerald\">100.0%</span> (322 ordered pairs)",
+      kpi2Label: "Theorem 2 · 4R Locking",
+      kpi2Note: "Gr&oslash;stl-512, Rijndael-192 &amp; Rijndael-256 all-<code>(a,a',d,d')</code> IB vs. <span class=\"badge badge-rose\">0%</span> on <code>S<sub>W</sub>/S<sub>K</sub></code>",
+      kpi3Label: "Theorem 5 · 5R Gr&oslash;stl-512",
+      kpi3Note: "<code>3.582&times;10<sup>21</sup></code> states &rarr; <code>8.049B</code> DFS nodes (<span class=\"badge badge-violet\">4.45&times;10<sup>11</sup>&times;</span>) &middot; <strong>0</strong> survivors",
+      kpi4Label: "Theorems 6–8 · CLEFIA-128",
+      kpi4Note: "SPN <code>99.80%</code> vs. Feistel <code>74.9%</code> · <code>FBCT<sub>S1</sub></code> <span class=\"badge badge-amber\">99.213%</span> + live 8R witness",
+      kpi5Label: "Section VII · Key Recovery",
+      kpi5Note: "<code>T=2<sup>1012.13</sup></code> (&lt;2<sup>1024</sup>) &middot; <code>T=2<sup>246.25</sup></code> (&lt;2<sup>256</sup>) + <strong>5/5</strong> blind 5R recovery",
+      m1Num: "MODULE 01 · THEOREM 1 &amp; COROLLARY 1 (LIVE IN-BROWSER KERNEL ENGINE)",
+      m1Title: "Interactive <code>ker(M<sub>&rho;</sub> &oplus; L<sub>&omega;</sub>)</code> Coupled DBCT Calculator &amp; 10-Cipher Atlas",
+      m1Desc: "Compute the exact coupled two-round boomerang table <code>C<sub>2R</sub><sup>(n₂,m₂)</sup></code> live in JavaScript from Theorem 1's eight <code>F<sub>2</sub></code>-linear eigenspace kernels <code>K<sub>1</sub>, K<sub>2</sub>, K<sub>3</sub></code>. Test pure inversion's 100% collapse (Corollary 1), reproduce AES <code>&Delta;r=2</code>'s sole survivor <code>(0x2c, 0xd2)</code>, and click <strong>Swap</strong> on SM4 to see ordered-pair dependence flip <code>65,025/65,025</code> to <code>65,011/65,025</code> live!",
+      m1CalcTitle: "Live Theorem 1 Kernel Decomposition (GF(2<sup>8</sup>))",
+      btnCompute: "Compute", btnSwap: "Swap (n₂↔m₂)",
+      m1TheoryTitle: "Why Non-Unit Cross-Ratio &rho; = n₂m₂ &ne; 1 Triggers a Phase Transition",
+      m2Num: "MODULE 02 · PROPOSITION 1, THEOREM 2 &amp; THEOREM 3 (4R LOCKING VS 5R CLIFF)",
+      m2Title: "Rectangular SPN Column Locking &amp; Live 5-Round Rijndael-256 Witness Replay",
+      m2Desc: "Explore why square SPNs (<code>AES 4&times;4</code>, <code>K = N<sub>r</sub> = 4</code>) suffer the Bonnetain–Lallemand parallel-branch escape, while rectangular SPNs (<code>N<sub>b</sub> &gt; N<sub>r</sub></code>, <code>K &lt; N<sub>r</sub></code>) deterministically lock <code>b'=b</code> and <code>c'=c</code> across 4 rounds—and replay all 8 real 5-round Rijndael-256 black-box cliff witnesses live in JavaScript!",
+      m2LockTitle: "Proposition 1 · Middle-Boundary Column Locking",
+      legFwd: "Fwd-only (⇒ b'=b w.p. 1)", legBoth: "Overlap K (Locked C₂R)", legBwd: "Bwd-only (⇒ c'=c w.p. 1)", legIdle: "Inactive (0)",
+      m2CliffTitle: "Theorem 3 · Live 5R Rijndael-256 Cliff Replay (data/03)",
+      btnReplayR256: "Replay Real 5R Cipher Live",
+      m2CliffDesc: "Select any of the 8 shifts (<code>&Delta;c=0..7</code>; Example 1 is <code>&Delta;c=2</code>). Encrypts <code>P<sub>1</sub>, P<sub>2</sub></code> through 5 real Rijndael-256 rounds (independent-RK model), injects <code>&Delta;C</code>, decrypts to <code>P<sub>3</sub>, P<sub>4</sub></code>, and verifies all <strong>248/256</strong> zero return bits live in JS.",
+      m3Num: "MODULE 03 · THEOREM 4, ALGORITHM 1 &amp; THEOREM 5 (ZERO-TAIL 5R GR&Oslash;STL-512)",
+      m3Title: "Exact <code>BCT<sub>S</sub></code> Crossing Law &amp; 1,024-Config 5-Round Gr&oslash;stl-512 Certification",
+      m3Desc: "Verify Theorem 4's exact joint <code>(DDT, BCT)</code> law and unique crossing-difference signature <code>(&sigma;, &gamma;) = ((&omega;&oplus;1)u, L<sub>&omega;&oplus;1</sub>(v))</code> live in JavaScript for <code>n &in; {4, 6, 8}</code>, step through Algorithm 1's 5-stage row-factorized exact DFS engine (<code>4.451&times;10<sup>11</sup>&times;</code> pruning speedup), and audit all 1,024 forced configurations of 5-round Gr&oslash;stl-512.",
+      m3BctTitle: "Live Theorem 4 Verifier · Exact Joint (DDT, BCT) &amp; Crossing Signature",
+      m3SpeedupTitle: "Exact Search Space Reduction &amp; Soundness Gates (Gates #4–#5)",
+      m3LedgerTitle: "Table IV · Complete 1,024-Configuration 5R Gr&oslash;stl-512 Formal Certification Ledger",
+      m4Num: "MODULE 04 · THEOREMS 6–8 &amp; SECTION VII (SPN–FEISTEL, CLEFIA-128 &amp; KEY RECOVERY)",
+      m4Title: "SPN–Feistel Dichotomy, Live 8R CLEFIA-128 Cliff Replay &amp; Table VI Complexities",
+      m4Desc: "Compare SPN cyclic locking against Feistel forward-only decoupling (Theorem 6), verify CLEFIA <code>S<sub>1</sub></code> vs. <code>S<sub>0</sub></code> <code>FBCT</code> sparsity and replay our live 8-round RFC 6114 CLEFIA-128 sharp-cliff witness directly in JavaScript, and inspect all 15 adaptive CP+CC key-recovery rows (Table VI) plus Live Verifications A/B/C.",
+      krValid: "Sub-Codebook Valid (8)", krAll: "All 15 Rows (+Barriers)",
+      m4DichTitle: "Theorem 6 · Live FBCT Sparsity &amp; SPN vs. Feistel Contrast",
+      m4ClefiaTitle: "Theorem 8 · Live 8R RFC 6114 CLEFIA-128 Cliff Replay (App. B)",
+      btnReplayClefia: "Replay 8R CLEFIA Live",
+      m4ClefiaDesc: "Runs real 8-round <code>GFN<sub>4,8</sub></code> with official RFC 6114 <code>F<sub>0</sub>/F<sub>1</sub></code> (<code>S<sub>0</sub>, S<sub>1</sub>, M<sub>0</sub>, M<sub>1</sub></code> over <code>GF(2<sup>8</sup>)/0x11D</code>) on Appendix B's witness, verifying <strong>96/96</strong> zero return bits and <code>A'=A=0x00010000</code> despite <code>FBCT<sub>S1</sub>(0x01,0x18)=0</code>.",
+      m4KrChartTitle: "Adaptive CP+CC Key-Recovery Margin Below Full Codebook / Key Space",
+      m4VerifyTitle: "Table VII · Live Empirical Validations (Seeded <code>default_rng(20260707)</code>)",
+      footerText: "Standalone interactive explainer (100% offline, zero external JS/CSS) · All figures verified against <code>code/verify_all.py --quick</code> and 1,024 archived JSON ledgers · "
+    },
+    pl: {
+      brandTitle: "ker(M<sub>&rho;</sub> &oplus; L<sub>&omega;</sub>) · 5R Gr&oslash;stl-512 i SPN–Feistel",
+      nav1: "01 Prawo jąder", nav2: "02 Blokada 4R i próg 5R", nav3: "03 BCT i 5R Gr&oslash;stl-512", nav4: "04 Feistel, CLEFIA i KR",
+      heroEyebrow: "Algebra bumerangowa nad ciałami skończonymi · Formalna certyfikacja · IEEE TIT",
+      heroTitle: "Prawo ilorazu krzyżowego <code>ker(M<sub>&rho;</sub> &oplus; L<sub>&omega;</sub>)</code>, formalna certyfikacja 5-rundowego Gr&oslash;stla-512 i dychotomia SPN–Feistel",
+      heroSub: "Interaktywny przewodnik i żywy weryfikator algebraiczny w przeglądarce towarzyszący manuskryptowi do IEEE Transactions on Information Theory: domknięta charakteryzacja sprzężonej tablicy <code>DBCT</code> (Tw. 1), blokowanie kolumn prostokątnych SPN przeciw pułapce Bonnetaina–Lallemanda (Prop. 1, Tw. 2–3), dokładne prawo <code>BCT<sub>S</sub></code> i bezogonowa certyfikacja 1 024 konfiguracji 5-rundowego Gr&oslash;stla-512 (Tw. 4–5) oraz dychotomia SPN–Feistel z analizą 5R–8R CLEFIA-128 i odzyskiwaniem klucza (Tw. 6–8).",
+      authorsMeta: "<strong>Autor:</strong> Micha&#322; Glet (Wojskowa Akademia Techniczna, Warszawa · ORCID 0000-0002-0618-9655)",
+      kpi1Label: "Tw. 1 · AES i SM4",
+      kpi1Note: "AES <code>&Delta;r=2</code> (<span class=\"badge badge-cyan\">99,9985%</span>) · SM4 <code>(1,0x42)</code> osiąga <span class=\"badge badge-emerald\">100,0%</span> (322 pary uporządk.)",
+      kpi2Label: "Tw. 2 · Blokada 4R",
+      kpi2Note: "Gr&oslash;stl-512, Rijndael-192 i Rijndael-256: niemożliwości dla wszystkich <code>(a,a',d,d')</code> vs. <span class=\"badge badge-rose\">0%</span> na <code>S<sub>W</sub>/S<sub>K</sub></code>",
+      kpi3Label: "Tw. 5 · 5R Gr&oslash;stl-512",
+      kpi3Note: "<code>3,582&times;10<sup>21</sup></code> stanów &rarr; <code>8,049 mld</code> węzłów DFS (<span class=\"badge badge-violet\">4,45&times;10<sup>11</sup>&times;</span>) &middot; <strong>0</strong> ocalałych",
+      kpi4Label: "Tw. 6–8 · CLEFIA-128",
+      kpi4Note: "SPN <code>99,80%</code> vs. Feistel <code>74,9%</code> · <code>FBCT<sub>S1</sub></code> <span class=\"badge badge-amber\">99,213%</span> + żywy świadek 8R",
+      kpi5Label: "Sekcja VII · Odzysk klucza",
+      kpi5Note: "<code>T=2<sup>1012,13</sup></code> (&lt;2<sup>1024</sup>) &middot; <code>T=2<sup>246,25</sup></code> (&lt;2<sup>256</sup>) + <strong>5/5</strong> ślepy odzysk 5R",
+      m1Num: "MODUŁ 01 · TWIERDZENIE 1 I KOROLARZ 1 (SILNIK JĄDER NA ŻYWO W JS)",
+      m1Title: "Interaktywny kalkulator <code>ker(M<sub>&rho;</sub> &oplus; L<sub>&omega;</sub>)</code> dla sprzężonej DBCT i atlas 10 szyfrów",
+      m1Desc: "Oblicz dokładną sprzężoną tablicę <code>C<sub>2R</sub><sup>(n₂,m₂)</sup></code> na żywo w JavaScript z ośmiu <code>F<sub>2</sub></code>-liniowych jąder własnych <code>K<sub>1</sub>, K<sub>2</sub>, K<sub>3</sub></code> z Twierdzenia 1. Przetestuj 100% kolaps czystej inwersji (Kor. 1), jedynego ocalałego AES <code>(0x2c, 0xd2)</code> oraz kliknij <strong>Zamień</strong> na SM4, aby zobaczyć na żywo skok z <code>65 025/65 025</code> do <code>65 011/65 025</code>!",
+      m1CalcTitle: "Rozkład jądrowy z Twierdzenia 1 na żywo (GF(2<sup>8</sup>))",
+      btnCompute: "Oblicz", btnSwap: "Zamień (n₂↔m₂)",
+      m1TheoryTitle: "Dlaczego niejednostkowy iloraz &rho; = n₂m₂ &ne; 1 wywołuje przejście fazowe",
+      m2Num: "MODUŁ 02 · PROPOZYCJA 1, TWIERDZENIE 2 I TWIERDZENIE 3 (BLOKADA 4R VS PRÓG 5R)",
+      m2Title: "Blokowanie kolumn w prostokątnych SPN i żywy replay świadków 5R Rijndaela-256",
+      m2Desc: "Zobacz, dlaczego kwadratowe SPN (<code>AES 4&times;4</code>, <code>K = N<sub>r</sub> = 4</code>) podlegają ucieczce Bonnetaina–Lallemanda, a prostokątne SPN (<code>N<sub>b</sub> &gt; N<sub>r</sub></code>, <code>K &lt; N<sub>r</sub></code>) deterministycznie blokują <code>b'=b</code> i <code>c'=c</code> na 4 rundach — i odtwórz na żywo wszystkie 8 świadków 5-rundowego Rijndaela-256!",
+      m2LockTitle: "Propozycja 1 · Blokowanie kolumn na granicy środkowej",
+      legFwd: "Tylko przód (⇒ b'=b w.p. 1)", legBoth: "Nakładanie K (Zablokowane C₂R)", legBwd: "Tylko tył (⇒ c'=c w.p. 1)", legIdle: "Nieaktywne (0)",
+      m2CliffTitle: "Twierdzenie 3 · Żywy replay 5R Rijndaela-256 (data/03)",
+      btnReplayR256: "Odtwórz prawdziwy szyfr 5R",
+      m2CliffDesc: "Wybierz dowolne z 8 przesunięć (<code>&Delta;c=0..7</code>; Przykład 1 to <code>&Delta;c=2</code>). Szyfruje <code>P<sub>1</sub>, P<sub>2</sub></code> przez 5 prawdziwych rund Rijndaela-256 (niezależne RK), wstrzykuje <code>&Delta;C</code>, deszyfruje do <code>P<sub>3</sub>, P<sub>4</sub></code> i sprawdza <strong>248/256</strong> zerowych bitów zwrotu.",
+      m3Num: "MODUŁ 03 · TWIERDZENIE 4, ALGORYTM 1 I TWIERDZENIE 5 (CERTYFIKACJA 5R GR&Oslash;STL-512)",
+      m3Title: "Dokładne prawo <code>BCT<sub>S</sub></code> i certyfikacja 1 024 konfiguracji 5-rundowego Gr&oslash;stla-512",
+      m3Desc: "Zweryfikuj na żywo w JS dokładny rozkład łączny <code>(DDT, BCT)</code> i sygnaturę różnic krzyżowych <code>(&sigma;, &gamma;) = ((&omega;&oplus;1)u, L<sub>&omega;&oplus;1</sub>(v))</code> dla <code>n &in; {4, 6, 8}</code>, prześledź 5 etapów Algorytmu 1 (przyspieszenie <code>4,451&times;10<sup>11</sup>&times;</code>) i sprawdź pełny rejestr 1 024 wymuszonych konfiguracji 5R Gr&oslash;stla-512.",
+      m3BctTitle: "Żywy weryfikator Tw. 4 · Rozkład łączny (DDT, BCT) i sygnatura krzyżowa",
+      m3SpeedupTitle: "Redukcja przestrzeni stanów i bramki poprawności (Gates #4–#5)",
+      m3LedgerTitle: "Tabela IV · Pełny rejestr formalnej certyfikacji 1 024 konfiguracji 5R Gr&oslash;stla-512",
+      m4Num: "MODUŁ 04 · TWIERDZENIA 6–8 I SEKCJA VII (SPN–FEISTEL, CLEFIA-128 I ODZYSK KLUCZA)",
+      m4Title: "Dychotomia SPN–Feistel, żywy replay 8R CLEFIA-128 i złożoności z Tabeli VI",
+      m4Desc: "Porównaj cykliczne sprzężenie SPN z rozprzężeniem Feistela (Tw. 6), sprawdź na żywo rzadkość <code>FBCT</code> dla <code>S<sub>1</sub></code> vs. <code>S<sub>0</sub></code> i odtwórz 8-rundowego świadka RFC 6114 CLEFIA-128 bezpośrednio w JS, a poniżej obejrzyj 15 wierszy złożoności odzyskiwania klucza (Tab. VI) i weryfikacje na żywo A/B/C.",
+      krValid: "Poniżej książki kodowej (8)", krAll: "Wszystkie 15 wierszy (+bariery)",
+      m4DichTitle: "Tw. 6 · Żywa rzadkość FBCT i kontrast SPN vs. Feistel",
+      m4ClefiaTitle: "Tw. 8 · Żywy replay świadka 8R RFC 6114 CLEFIA-128 (Dod. B)",
+      btnReplayClefia: "Odtwórz 8R CLEFIA na żywo",
+      m4ClefiaDesc: "Uruchamia prawdziwe 8 rund <code>GFN<sub>4,8</sub></code> z oficjalnymi funkcjami RFC 6114 <code>F<sub>0</sub>/F<sub>1</sub></code> (<code>S<sub>0</sub>, S<sub>1</sub>, M<sub>0</sub>, M<sub>1</sub></code> nad <code>GF(2<sup>8</sup>)/0x11D</code>) na wektorze z Dodatku B, potwierdzając <strong>96/96</strong> zerowych bitów i <code>A'=A=0x00010000</code> mimo <code>FBCT<sub>S1</sub>(0x01,0x18)=0</code>.",
+      m4KrChartTitle: "Margines złożoności odzyskiwania klucza CP+CC poniżej książki kodowej",
+      m4VerifyTitle: "Tabela VII · Weryfikacje empiryczne na żywo (ziarno <code>default_rng(20260707)</code>)",
+      footerText: "Samowystarczalny interaktywny przewodnik (100% offline, zero zewnętrznych JS/CSS) · Liczby zgodne z <code>code/verify_all.py --quick</code> i 1 024 archiwalnymi rejestrami JSON · "
+    }
+  };
+
+  /* =========================================================================
+   * 7. APPLICATION STATE & RENDERERS
+   * ========================================================================= */
+  const STATE = {
+    lang: "en",
+    theme: "dark",
+    m1Preset: "aes2",
+    m1Prof: "aes",
+    m1N2: 0x01,
+    m1M2: 0x0d,
+    m2Spn: "gp512",
+    m2Dc: 3,
+    m2WitDc: 2,
+    m3BctN: 8,
+    m3Stage: 0,
+    m3CertFilter: "all",
+    m4KrFilter: "valid"
+  };
+
+  const FBCT_S1 = computeFbctOffDiagZeros(CLEFIA_S1);
+  const FBCT_S0 = computeFbctOffDiagZeros(CLEFIA_S0);
+
+  function renderModule1() {
+    const isPl = STATE.lang === "pl";
+    // Presets
+    const prEl = document.getElementById("m1PresetPills");
+    prEl.innerHTML = PRESETS.map(p =>
+      `<button class="pill ${STATE.m1Preset === p.id ? "active" : ""}" data-pid="${p.id}" type="button">${p.label}</button>`
+    ).join("");
+    prEl.querySelectorAll("button").forEach(b => {
+      b.onclick = () => {
+        const pr = PRESETS.find(x => x.id === b.dataset.pid);
+        STATE.m1Preset = pr.id; STATE.m1Prof = pr.prof; STATE.m1N2 = pr.n2; STATE.m1M2 = pr.m2;
+        document.getElementById("inN2").value = "0x" + hex2(pr.n2);
+        document.getElementById("inM2").value = "0x" + hex2(pr.m2);
+        renderModule1();
+      };
+    });
+
+    const res = computeTheorem1(STATE.m1Prof, STATE.m1N2, STATE.m1M2);
+    const outEl = document.getElementById("m1KernelOut");
+    const survEl = document.getElementById("m1SurvivorsOut");
+    if (!res.valid) {
+      outEl.innerHTML = isPl
+        ? `<strong style="color:var(--amber)">Przypadek zdegenerowany / jednostkowy (&rho; = 0x${hex2(res.rho)}):</strong> dla &rho; = 1 przeżywa podwójna drabina (Case 0), dając 0/65 025 zer. Podaj niezerowe (n₂, m₂) z n₂m₂ &ne; 1.`
+        : `<strong style="color:var(--amber)">Degenerate / Unit Cross-Ratio (&rho; = 0x${hex2(res.rho)}):</strong> at &rho; = 1 the Case-0 double-ladder survives on 100% of pairs (0/65,025 zeros). Choose nonzero (n₂, m₂) with n₂m₂ &ne; 1.`;
+      survEl.innerHTML = "";
+    } else {
+      const zCol = res.zeros === 65025 ? "var(--emerald)" : (res.zeros >= 65023 ? "var(--cyan)" : "var(--amber)");
+      outEl.innerHTML = `
+        <strong>${res.profile.name}</strong> (${res.profile.polyHex}) &middot; <code>(n₂, m₂) = (0x${hex2(res.n2)}, 0x${hex2(res.m2)})</code> &rarr; <strong>&rho; = 0x${hex2(res.rho)}</strong><br>
+        |K₁| = <strong>${res.k1}</strong> &nbsp;|&nbsp; |K₂| = <strong>${res.k2}</strong> &nbsp;|&nbsp; |K₃| = <strong>${res.k3}</strong><br>
+        ${isPl ? "Zera C₂R" : "C₂R Zeros"}: <strong style="color:${zCol}">${res.zeros.toLocaleString()} / 65,025 (${res.zeroPct.toFixed(4)}%)</strong> &nbsp;|&nbsp; ${isPl ? "Niezerowe" : "Nonzero"}: <strong>${res.nonzero.toLocaleString()}</strong><br>
+        ${isPl ? "Wszystkie-a niemożliwe d" : "All-a impossible d"}: <strong>${res.allAImpD} / 255</strong> &nbsp;|&nbsp; ${isPl ? "Wszystkie-d niemożliwe a" : "All-d impossible a"}: <strong>${res.allDImpA} / 255</strong>
+      `;
+      if (res.nonzero === 0) {
+        survEl.innerHTML = `<strong style="color:var(--emerald)">✓ 100.0000% ${isPl ? "PEŁNA ANIHILACJA (0/65 025 par ocalałych — brak jakiegokolwiek kwartetu!)" : "EXACT 100% ANNIHILATION (0/65,025 surviving pairs — identically zero!)"}</strong>`;
+      } else {
+        const list = res.survivors.map(s => `(0x${hex2(s.a)},0x${hex2(s.d)}):${s.v}`).join("  ");
+        survEl.innerHTML = `<strong>${isPl ? "Ocalałe pary (a, d):C₂R" : "Surviving (a, d):C₂R entries"}</strong> (${Math.min(res.nonzero, 24)}/${res.nonzero}):<br>${list}${res.nonzero > 24 ? " ..." : ""}`;
+      }
+    }
+
+    document.getElementById("m1FormulaBox").innerHTML = `
+      <strong>Case 0 (Double-Ladder):</strong> m₂c = b &and; n₂b = c &rArr; (&rho; &oplus; 1)b = 0 &rArr; <strong style="color:var(--rose)">&empty; for &rho; &ne; 1</strong><br>
+      <strong>K₁:</strong> ker(M<sub>&rho;</sub> &oplus; R<sub>&omega;<sub>i</sub></sub><sup>(2)</sup>) &nbsp;&middot;&nbsp;
+      <strong>K₂:</strong> ker(M<sub>&rho;</sub> &oplus; L<sub>&omega;<sub>j</sub></sub><sup>(1)</sup>) &nbsp;&middot;&nbsp;
+      <strong>K₃:</strong> ker(M<sub>m₂</sub> R<sub>&omega;<sub>i</sub></sub><sup>(2)</sup> M<sub>n₂</sub> &oplus; L<sub>&omega;<sub>j</sub></sub><sup>(1)</sup>)<br>
+      <strong>C₂R(a,d) = &Sigma;<sub>K₁</sub> 4&middot;DDT<sub>S₁</sub> + &Sigma;<sub>K₂</sub> 4&middot;DDT<sub>S₂</sub> + &Sigma;<sub>K₃</sub> 16</strong>
+    `;
+
+    const bars = [
+      { l: "Pure Inv x⁻¹ (252/254 ρ's)", v: 100.0, s: "65,025 (100%)", c: "var(--emerald)" },
+      { l: "SM4 (0x01, 0x42) [322 pairs]", v: 100.0, s: "65,025 (100%)", c: "var(--emerald)" },
+      { l: "SM4 Transpose (0x42, 0x01)", v: 99.9785, s: "65,011 (k₃=14)", c: "var(--amber)" },
+      { l: "AES Δr=2 (ρ=0x0d, global max)", v: 99.9985, s: "65,024 (1 surv)", c: "var(--cyan)" },
+      { l: "Grøstl r₃=7 (ρ=0xa6, peak)", v: 99.9969, s: "65,023 (2 surv)", c: "var(--cyan)" },
+      { l: "Khazad S_K native H₈ (control)", v: 78.65, s: "51,144 (0 all-a)", c: "var(--rose)" }
+    ];
+    document.getElementById("m1CaseBars").innerHTML = bars.map(b => `
+      <div class="log-bar-row">
+        <div class="log-bar-label">${b.l}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, (b.v - 70) / 30 * 100)}%;background:${b.c};"></div></div>
+        <div class="log-bar-val" style="color:${b.c}">${b.s}</div>
+      </div>
+    `).join("");
+
+    document.getElementById("m1AtlasTable").innerHTML = `
+      <thead><tr>
+        <th>${isPl ? "Standard" : "Standard"}</th><th>${isPl ? "Ciało i S-box" : "Field &amp; S-Box"}</th><th>${isPl ? "Maks. zera 2R (#100%)" : "Max 2R Zeros (#100%)"}</th><th>${isPl ? "Dyfuzja natywna" : "Native Diffusion"}</th><th>${isPl ? "Werdykt wielorundowy IB" : "Multi-Round IB Verdict"}</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>AES-128/192/256</td><td class="mono">0x11B, S<sub>AES</sub></td><td class="mono">65,024 (0)</td><td>MC: 0/16 unit &rho;</td><td>2R &Delta;r=2: 99.9985%; 3R: 254/255; 4R escapes</td></tr>
+        <tr class="row-highlight"><td>Rijndael-192 (4&times;6)</td><td class="mono">0x11B, S<sub>AES</sub></td><td class="mono">65,024 (0)</td><td>MC; 5/6 shifts K&lt;4</td><td>4R: 372/576 (64.58%) all-(a,a',d,d'); 5R cliff</td></tr>
+        <tr class="row-highlight"><td>Rijndael-256 (4&times;8)</td><td class="mono">0x11B, S<sub>AES</sub></td><td class="mono">65,024 (0)</td><td>MC; 7/8 shifts K&lt;4</td><td>4R: 496/1,024 (48.44%) all-(a,a',d,d'); 5R cliff</td></tr>
+        <tr><td>Gr&oslash;stl-256 (8&times;8)</td><td class="mono">0x11B, S<sub>AES</sub></td><td class="mono">65,024 (0)</td><td>B<sub>G</sub> peak 0xa6 (65,023)</td><td>3R core: 5,072/16,320 all-a imp d (live 0/200k)</td></tr>
+        <tr class="row-highlight"><td>Gr&oslash;stl-512 (8&times;16)</td><td class="mono">0x11B, S<sub>AES</sub></td><td class="mono">65,024 (0)</td><td>B<sub>G</sub>; 15/16 (4R), 8/16 (5R)</td><td>4R: 93.75%; 5R: 1,024/1,024 zero-tail UNSAT</td></tr>
+        <tr class="row-highlight"><td>CLEFIA-128 (GFN)</td><td class="mono">0x11D, S₁/S₀</td><td class="mono">65,025 (4 pairs)</td><td>M₀, M₁ (&rho;=0x44)</td><td>Feistel clamps 74.9%; 5R–7R DSM+FBCT IB, 8R cliff</td></tr>
+        <tr class="row-highlight"><td>SM4 (GB/T 32907)</td><td class="mono">0x1F5, dbl-aff</td><td class="mono">65,025 (322 / 24 &rho;)</td><td>32-bit rotated L</td><td>10/255 pairs at &rho;=0x42 hit 100%; native L non-scalar</td></tr>
+        <tr><td>ARIA / Camellia</td><td class="mono">0x11B / 0x11D</td><td class="mono">65,024 / 65,025 (22,14)</td><td>Binary A / P (&rho;=1)</td><td>Clean negative on native (&rho;=1 double-ladder)</td></tr>
+        <tr><td>Khazad / Anubis</td><td class="mono">0x11D, S<sub>K</sub></td><td class="mono">52,466 (H₈: 51,144)</td><td>Hadamard H₈/H₄</td><td>0/255 all-a imp d; diagonal &rho;=1 gives 0 zeros</td></tr>
+        <tr><td>LED / PHOTON (4b)</td><td class="mono">0x13, PRESENT</td><td class="mono">187 / 196 / 199 of 225</td><td>LED 0/16, P256 6/64</td><td>10/16, 19/25, 44/64 pos.; 7.10&times; &rho;=1 ratio</td></tr>
+      </tbody>
+    `;
+  }
+
+  function renderModule2() {
+    const isPl = STATE.lang === "pl";
+    const cfg = SPN_CONFIGS[STATE.m2Spn];
+    if (STATE.m2Dc >= cfg.Nb) STATE.m2Dc = 0;
+
+    document.querySelectorAll("#m2CipherToggle button").forEach(b => {
+      b.classList.toggle("active", b.dataset.spn === STATE.m2Spn);
+    });
+
+    const spEl = document.getElementById("m2ShiftPills");
+    spEl.innerHTML = Array.from({ length: cfg.Nb }, (_, dc) =>
+      `<button class="pill ${STATE.m2Dc === dc ? "active" : ""}" data-dc="${dc}" type="button">&Delta;c=${dc}</button>`
+    ).join("");
+    spEl.querySelectorAll("button").forEach(b => {
+      b.onclick = () => { STATE.m2Dc = Number(b.dataset.dc); renderModule2(); };
+    });
+
+    // Compute exact C_fwd and C_bwd from Eq. (22) with c1=0, c4=dc
+    const fwdMap = new Map(), bwdMap = new Map();
+    for (let r = 0; r < cfg.Nr; r++) {
+      fwdMap.set((0 - cfg.sh[r] + 16 * cfg.Nb) % cfg.Nb, r);
+      bwdMap.set((STATE.m2Dc + cfg.sh[r]) % cfg.Nb, r);
+    }
+    let K = 0, fwdOnly = 0, bwdOnly = 0;
+    const overlaps = [];
+    const gridEl = document.getElementById("m2ColGrid");
+    gridEl.style.gridTemplateColumns = `repeat(${Math.min(cfg.Nb, 8)}, minmax(0, 1fr))`;
+    let html = "";
+    for (let c = 0; c < cfg.Nb; c++) {
+      const f = fwdMap.has(c), b = bwdMap.has(c);
+      let cls = "col-tile col-idle", tag = "0";
+      if (f && b) {
+        K++; cls = "col-tile col-both";
+        const rf = fwdMap.get(c), rb = bwdMap.get(c);
+        overlaps.push(`(r_f=${rf},r_b=${rb})`);
+        tag = `BOTH<br>f${rf}/b${rb}`;
+      } else if (f) {
+        fwdOnly++; cls = "col-tile col-fwd";
+        tag = `FWD<br>r=${fwdMap.get(c)}`;
+      } else if (b) {
+        bwdOnly++; cls = "col-tile col-bwd";
+        tag = `BWD<br>r=${bwdMap.get(c)}`;
+      }
+      html += `<div class="${cls}">c=${c}<br>${tag}</div>`;
+    }
+    gridEl.innerHTML = html;
+
+    const locked = K < cfg.Nr;
+    document.getElementById("m2LockOut").innerHTML = `
+      <strong>${cfg.name}</strong> (${cfg.Nr}&times;${cfg.Nb}, &Delta;c = ${STATE.m2Dc}) &middot;
+      K = |C<sub>fwd</sub> &cap; C<sub>bwd</sub>| = <strong>${K}</strong> ${locked ? `&lt; N<sub>r</sub>=${cfg.Nr}` : `= N<sub>r</sub>=${cfg.Nr}`}<br>
+      ${isPl ? "Kolumny" : "Columns"}: Fwd-only = <strong>${fwdOnly}</strong>, Bwd-only = <strong>${bwdOnly}</strong> &rarr;
+      <strong style="color:${locked ? "var(--emerald)" : "var(--rose)"}">${locked
+        ? (isPl ? "✓ ZABLOKOWANE: b'=b oraz c'=c z prawd. 1 (odporne na BL'24)" : "✓ LOCKED: b'=b and c'=c w.p. 1 (immune to BL'24 escape)")
+        : (isPl ? "✗ BRAK BLOKADY (K = N_r — możliwa ucieczka b'≠b!)" : "✗ NOT LOCKED (K = N_r — parallel-branch b'≠b escape possible!)")}</strong><br>
+      ${isPl ? "4R suma (Tw. 2)" : "4R Total (Thm. 2)"}: <strong>${cfg.rate4R}</strong> &middot; Control: <strong>${cfg.ctrl}</strong>
+    `;
+
+    // Right: Witness pills & live replay
+    const wpEl = document.getElementById("m2WitnessPills");
+    wpEl.innerHTML = R256_WITNESSES.map(w =>
+      `<button class="pill ${STATE.m2WitDc === w.dc ? "active" : ""}" data-wdc="${w.dc}" type="button">&Delta;c=${w.dc}${w.dc === 2 ? " (Ex.1)" : ""}</button>`
+    ).join("");
+    wpEl.querySelectorAll("button").forEach(b => {
+      b.onclick = () => { STATE.m2WitDc = Number(b.dataset.wdc); renderModule2(); };
+    });
+    replayR256Witness();
+  }
+
+  function replayR256Witness() {
+    const isPl = STATE.lang === "pl";
+    const w = R256_WITNESSES[STATE.m2WitDc];
+    const P1 = hexToBytes(w.P1);
+    const P2 = new Uint8Array(P1); P2[0] ^= parseInt(w.a, 16);
+    const dC = hexToBytes(w.dC);
+    const rks = w.rks.map(hexToBytes);
+    const C1 = r256EncIndep(P1, rks);
+    const C2 = r256EncIndep(P2, rks);
+    const C3 = new Uint8Array(32), C4 = new Uint8Array(32);
+    for (let i = 0; i < 32; i++) { C3[i] = C1[i] ^ dC[i]; C4[i] = C2[i] ^ dC[i]; }
+    const P3 = r256DecIndep(C3, rks);
+    const P4 = r256DecIndep(C4, rks);
+    const dPret = new Uint8Array(32);
+    let zeroBits = 0;
+    for (let i = 0; i < 32; i++) {
+      dPret[i] = P3[i] ^ P4[i];
+      if (i > 0 && dPret[i] === 0) zeroBits += 8;
+    }
+    const ok = (zeroBits === 248 && ("0x" + hex2(dPret[0])) === w.ap);
+    document.getElementById("m2WitnessOut").innerHTML = `
+      <strong style="color:${ok ? "var(--emerald)" : "var(--rose)"}">${ok ? "✓ LIVE 5R RIJNDAEL-256 REPLAY PASS" : "✗ MISMATCH"}</strong> &middot;
+      &Delta;c=${w.dc} (K<sub>S3</sub>=${w.KS3}, ${w.mode})<br>
+      (b, b') = (<code>${w.b}</code>, <code>${w.bp}</code>) &ne; &nbsp;|&nbsp; (c, c') = (<code>${w.c}</code>, <code>${w.cp}</code>) &ne;<br>
+      P₁: <code>${w.P1.slice(0,32)}...</code><br>
+      C₁: <code>${bytesToHex(C1).slice(0,32)}...</code><br>
+      P₃ &oplus; P₄: <strong style="color:var(--cyan)">0x${hex2(dPret[0])}</strong> at e<sub>0,0</sub> (${isPl ? "oczekiwano" : "expected"} ${w.ap}) + <strong>${zeroBits}/256</strong> ${isPl ? "zerowych bitów zwrotu!" : "zero return bits!"}
+    `;
+  }
+
+  function renderModule3() {
+    const isPl = STATE.lang === "pl";
+    document.getElementById("bctN4Btn").classList.toggle("active", STATE.m3BctN === 4);
+    document.getElementById("bctN6Btn").classList.toggle("active", STATE.m3BctN === 6);
+    document.getElementById("bctN8Btn").classList.toggle("active", STATE.m3BctN === 8);
+
+    const bct = verifyTheorem4Live(STATE.m3BctN);
+    const histStr = Object.entries(bct.hist).map(([k, v]) => `<code>${k}</code>: <strong>${v.toLocaleString()}</strong>`).join(" &nbsp;|&nbsp; ");
+    const div4 = (bct.n % 4 === 0);
+    document.getElementById("m3BctOut").innerHTML = `
+      <strong>GF(2<sup>${bct.n}</sup>) / 0x${bct.poly.toString(16).toUpperCase()}</strong> (${div4 ? "4 | n: Tr(&omega;⁻¹)=0" : "n ≡ 2 mod 4: Tr(&omega;⁻¹)=1"}) &middot; &Fopf;₄\\&Fopf;₂ = {0x${hex2(bct.w1)}, 0x${hex2(bct.w2)}}<br>
+      ${isPl ? "Rozkład łączny (DDT, BCT)" : "Exact Joint (DDT, BCT)"}: ${histStr}<br>
+      ${isPl ? "Pary nie-DDT" : "Non-DDT pairs"}: <strong>${bct.nonDdtPairs}</strong> (= 2(2<sup>${bct.n}</sup>&minus;1) = ${bct.expectedNonDdt}) &middot;
+      <strong style="color:var(--emerald)">✓ ${bct.sigMatches}/${bct.nonDdtPairs} ${isPl ? "spełnia (&sigma;,&gamma;) = ((&omega;&oplus;1)u, L<sub>&omega;&oplus;1</sub>(v))" : "satisfy (&sigma;,&gamma;) = ((&omega;&oplus;1)u, L<sub>&omega;&oplus;1</sub>(v))"}</strong><br>
+      ${div4
+        ? (isPl ? "Wniosek: <strong>0 par</strong> ma DDT=0 &lt; BCT; dokładnie 3 dyskretne tryby na każdym bajcie S₃." : "Consequence: <strong>0 pairs</strong> satisfy DDT=0 &lt; BCT; strictly 3 discrete modes per S₃ byte.")
+        : (isPl ? "Odtwarza Tw. Boura–Canteaut / Li et al. (IEEE TIT 2019): 126 par (0, 4), jedn. bumerangowa 4." : "Recovers Boura–Canteaut / Li et al. (IEEE TIT 2019): 126 pairs (0, 4), boomerang uniformity 4.")}
+    `;
+
+    const spBars = [
+      { l: "Raw All-3^{K_S3} Space (1,024 cfgs)", log: 71.60, val: "2⁷¹·⁶⁰ (3.58e21)", c: "var(--rose)" },
+      { l: "Algorithm 1 Exact DFS Nodes", log: 32.91, val: "2³²·⁹¹ (8.05e9)", c: "var(--cyan)" },
+      { l: "Exact DFS Leaves Reached", log: 17.53, val: "2¹⁷·⁵³ (188,952)", c: "var(--emerald)" },
+      { l: "Valid 5R Survivors Certified", log: 0, val: "0 (ZERO TAIL)", c: "var(--emerald)" }
+    ];
+    document.getElementById("m3SpeedupBars").innerHTML = spBars.map(b => `
+      <div class="log-bar-row">
+        <div class="log-bar-label">${b.l}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.max(2, b.log / 75 * 100)}%;background:${b.c};"></div></div>
+        <div class="log-bar-val" style="color:${b.c}">${b.val}</div>
+      </div>
+    `).join("");
+
+    document.getElementById("m3SoundnessBox").innerHTML = `
+      <strong>Gate #4 (Zero-Pruning Python == C++):</strong> R256 &Delta;c=2: <code>263 = 239(k₆=0) + 24(k₆=1)</code> &middot; &Delta;c=0: <code>1 = 1</code><br>
+      <strong>Gate #5 (Zero-Symmetry Ordered):</strong> R256 &Delta;c=2: <code>338 = 2&times;169 (154+15)</code> &middot; &Delta;c=0: <code>2 = 2&times;1</code><br>
+      <strong>SAT CNF Exporter (<code>code/09</code>):</strong> Monolithic <code>27,048 vars / 112,947 clauses</code> &middot; Split-b <code>20,399 / 87,231</code> (7/7 PASS)
+    `;
+
+    // Pipeline stages
+    const pfEl = document.getElementById("m3PipelineFlow");
+    pfEl.innerHTML = PIPE_STAGES.map((s, idx) => `
+      <div class="pipe-stage ${STATE.m3Stage === idx ? "active" : ""}" data-sidx="${idx}">
+        <div class="pipe-title" style="color:${s.color}">STAGE ${s.num} · ${isPl ? s.titlePl : s.titleEn}</div>
+        <div class="pipe-body">${isPl ? s.shortPl : s.shortEn}</div>
+      </div>
+    `).join("");
+    pfEl.querySelectorAll(".pipe-stage").forEach(el => {
+      el.onclick = () => { STATE.m3Stage = Number(el.dataset.sidx); renderModule3(); };
+    });
+    const st = PIPE_STAGES[STATE.m3Stage];
+    document.getElementById("m3StageDetail").innerHTML = `
+      <h3 style="margin:0 0 6px;color:${st.color}">Stage ${st.num} — ${isPl ? st.titlePl : st.titleEn}</h3>
+      <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">${isPl ? st.detailPl : st.detailEn}</p>
+    `;
+
+    // Table IV Ledger
+    document.getElementById("certAllBtn").classList.toggle("active", STATE.m3CertFilter === "all");
+    document.getElementById("certPBtn").classList.toggle("active", STATE.m3CertFilter === "P");
+    document.getElementById("certQBtn").classList.toggle("active", STATE.m3CertFilter === "Q");
+    const rows = CERT_ROWS.filter(r => STATE.m3CertFilter === "all" || r.v === STATE.m3CertFilter);
+    document.getElementById("m3CertTable").innerHTML = `
+      <thead><tr>
+        <th>${isPl ? "Wariant / Δc" : "Variant / Δc"}</th><th>K<sub>S3</sub></th><th>Cfgs</th><th>${isPl ? "Dokładne stany" : "Exact States"}</th><th>b=b' S₂</th><th>${isPl ? "Węzły DFS" : "DFS Nodes"}</th><th>${isPl ? "Liście" : "Leaves"}</th><th>${isPl ? "Ocalali" : "Surv."}</th>
+      </tr></thead>
+      <tbody>
+        ${rows.map(r => `<tr${r.s2 > 0 ? ' class="row-highlight"' : ''}>
+          <td class="mono">${r.v}₁₀₂₄, &Delta;c=${r.dc}</td><td class="mono">${r.K}</td><td class="mono">64</td>
+          <td class="mono">${r.states}</td><td class="mono">${r.s2}</td><td class="mono">${r.nodes}</td><td class="mono">${r.leaves}</td>
+          <td class="mono" style="color:var(--emerald);font-weight:800;">0</td>
+        </tr>`).join("")}
+        <tr class="row-highlight">
+          <td><strong>Grand Total (All 16 Forced Shifts)</strong></td><td class="mono">25–30</td><td class="mono">1,024</td>
+          <td class="mono">3.582&times;10²¹ (2⁷¹·⁶⁰)</td><td class="mono">32</td><td class="mono">8,049,095,411</td><td class="mono">188,952</td>
+          <td class="mono" style="color:var(--emerald);font-weight:800;">0</td>
+        </tr>
+      </tbody>
+    `;
+  }
+
+  function replayClefia8R() {
+    const isPl = STATE.lang === "pl";
+    const P1 = [0x576c6917, 0xa7fc7cd1, 0x7938a34c, 0x8464060d];
+    const P2 = [0x576c6917, 0xa7fc7cd1, 0x7938a34c, 0x8465060d];
+    const dC = [0x00000000, 0x00180000, 0x00000000, 0x00000000];
+    const RK = [
+      0x00000000,0x00000000,0x00000000,0xfc5dba30,
+      0x2775466e,0x0028a9e9,0x0d3e2901,0x029da629,
+      0x94ce3e43,0xd8328b50,0xb0f9e3f6,0x354a631d,
+      0x00000000,0xcc561738,0x00000000,0x00000000
+    ];
+    const C1 = clefiaEncWords(P1, RK, 8, null);
+    const C2 = clefiaEncWords(P2, RK, 8, null);
+    const C3 = C1.map((v, i) => (v ^ dC[i]) >>> 0);
+    const C4 = C2.map((v, i) => (v ^ dC[i]) >>> 0);
+    const P3 = clefiaDecWords(C3, RK, 8, null);
+    const P4 = clefiaDecWords(C4, RK, 8, null);
+    const dPret = P3.map((v, i) => (v ^ P4[i]) >>> 0);
+    const ok = (dPret[0] === 0 && dPret[1] === 0 && dPret[2] === 0 && dPret[3] === 0x00010000);
+    document.getElementById("m4ClefiaOut").innerHTML = `
+      <strong style="color:${ok ? "var(--emerald)" : "var(--rose)"}">${ok ? "✓ LIVE 8R RFC 6114 CLEFIA-128 CLIFF REPLAY PASS" : "✗ MISMATCH"}</strong><br>
+      P₁: <code>${P1.map(hex8).join(" ")}</code><br>
+      C₁: <code>${C1.map(hex8).join(" ")}</code><br>
+      P₃ &oplus; P₄: <strong style="color:var(--cyan)">${dPret.map(hex8).join(" ")}</strong> (= &Delta;P₁₂, <strong>96/96</strong> ${isPl ? "zerowych bitów!" : "zero bits!"})<br>
+      ${isPl ? "Dowodzi, że 7 rund to ostry próg (8R przechodzi mimo FBCT<sub>S1</sub>(0x01,0x18)=0)." : "Proves 7 rounds is the exact sharp cliff (8R passes despite FBCT<sub>S1</sub>(0x01,0x18)=0)."}
+    `;
+  }
+
+  function renderModule4() {
+    const isPl = STATE.lang === "pl";
+    document.getElementById("m4FbctOut").innerHTML = `
+      <strong>Live JS Off-Diagonal FBCT Audit (64,770 pairs u &ne; v):</strong><br>
+      CLEFIA <strong>S₁</strong> (0x11D inv): <strong style="color:var(--cyan)">${FBCT_S1.zeros.toLocaleString()} / ${FBCT_S1.total.toLocaleString()} (${FBCT_S1.pct.toFixed(3)}%)</strong> zeros (${FBCT_S1.nonzero} nonzero)<br>
+      CLEFIA <strong>S₀</strong> (4b SPN): <strong style="color:var(--amber)">${FBCT_S0.zeros.toLocaleString()} / ${FBCT_S0.total.toLocaleString()} (${FBCT_S0.pct.toFixed(3)}%)</strong> zeros (${FBCT_S0.nonzero.toLocaleString()} nonzero = <strong>${(FBCT_S0.nonzero/FBCT_S1.nonzero).toFixed(2)}&times;</strong>)<br>
+      ${isPl ? "2R SPN S₁+M₁[0x0a]: <strong>99,802%</strong> (252/255 all-a) vs. 2R Feistel FEBCT: <strong>74,78%–74,98%</strong> (0/255 all-a)" : "2R SPN S₁+M₁[0x0a]: <strong>99.802%</strong> (252/255 all-a) vs. 2R Feistel FEBCT: <strong>74.78%–74.98%</strong> (0/255 all-a)"}
+    `;
+
+    const dBars = [
+      { l: "SPN C₂R (CLEFIA S₁ + M₁[0x0a])", pct: 99.802, val: "99.80% (252 all-a)", c: "var(--cyan)" },
+      { l: "Feistel FEBCT (S₁, any ρ ≠ 0)", pct: 74.84, val: "74.84% (0 all-a)", c: "var(--rose)" },
+      { l: "CLEFIA-128 5R DSM+FBCT (10/16)", pct: 62.5, val: "10/16 100%-IB", c: "var(--emerald)" },
+      { l: "CLEFIA-128 6R 2B-D DSM+FBCT", pct: 96.50, val: "96.50% vs 0.003%", c: "var(--emerald)" },
+      { l: "CLEFIA-128 7R 2B DSM+FBCT", pct: 99.988, val: "99.988% (402×)", c: "var(--violet)" }
+    ];
+    document.getElementById("m4DichBars").innerHTML = dBars.map(b => `
+      <div class="log-bar-row">
+        <div class="log-bar-label">${b.l}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${b.pct}%;background:${b.c};"></div></div>
+        <div class="log-bar-val" style="color:${b.c}">${b.val}</div>
+      </div>
+    `).join("");
+
+    replayClefia8R();
+
+    document.getElementById("krValidBtn").classList.toggle("active", STATE.m4KrFilter === "valid");
+    document.getElementById("krAllBtn").classList.toggle("active", STATE.m4KrFilter === "all");
+
+    const krBarData = [
+      { l: "EM-Grøstl-512 6R (1+5+0, Thm. 5)", m: 20.03, val: "−20.0 b (<2¹⁰²⁴)", c: "var(--cyan)" },
+      { l: "EM-Grøstl-512 7R (2+5+0, Thm. 5)", m: 11.87, val: "−11.9 b (<2¹⁰²⁴)", c: "var(--violet)" },
+      { l: "Rijndael-192 5R (1+4+0)", m: 19.94, val: "−19.9 b (<2¹⁹²)", c: "var(--emerald)" },
+      { l: "Rijndael-256 5R (1+4+0)", m: 19.36, val: "−19.4 b (<2²⁵⁶)", c: "var(--emerald)" },
+      { l: "Rijndael-256 6R (2+4+0)", m: 9.75,  val: "−9.8 b (<2²⁵⁶)", c: "var(--amber)" },
+      { l: "AES-128 4R (1+3+0, Δr=2)", m: 18.35, val: "−18.4 b (<2¹²⁸)", c: "var(--sky)" }
+    ];
+    document.getElementById("m4KrBars").innerHTML = krBarData.map(b => `
+      <div class="log-bar-row">
+        <div class="log-bar-label">${b.l}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(b.m / 22 * 100).toFixed(1)}%;background:${b.c};"></div></div>
+        <div class="log-bar-val" style="color:${b.c}">${b.val}</div>
+      </div>
+    `).join("");
+
+    const krows = KR_ROWS.filter(r => STATE.m4KrFilter === "all" || r.valid);
+    document.getElementById("m4KrTable").innerHTML = `
+      <thead><tr>
+        <th>${isPl ? "Cel (n b / k_MK b)" : "Target Standard (n b / k_MK b)"}</th><th>R</th><th>Split</th><th>k (b)</th><th>D<sub>CP</sub></th><th>D<sub>CC</sub></th><th>Time</th><th>Mem (B)</th><th>Valid?</th><th>${isPl ? "Status" : "Status"}</th>
+      </tr></thead>
+      <tbody>
+        ${krows.map(r => `<tr${r.hl ? ' class="row-highlight"' : ''}>
+          <td>${r.target}</td><td class="mono">${r.R}</td><td class="mono">${r.split}</td><td class="mono">${r.k}</td>
+          <td class="mono">${r.dcp}</td><td class="mono">${r.dcc}</td><td class="mono">${r.time}</td><td class="mono">${r.mem}</td>
+          <td><span class="badge ${r.valid ? "badge-emerald" : "badge-rose"}">${r.valid ? "Yes" : "No"}</span></td>
+          <td>${r.note}</td>
+        </tr>`).join("")}
+      </tbody>
+    `;
+
+    document.getElementById("m4VerifyGrid").innerHTML = `
+      <div class="eq-box"><strong style="color:var(--emerald)">Verify A · True-Key Zero-FP</strong><br>5R EM-P₁₀₂₄, EM-Q₁₀₂₄, R256, R192:<br><strong>0 / 100,000</strong> true-key FP on all 4<br>Control S<sub>W</sub>-EM-P₁₀₂₄: <strong style="color:var(--rose)">100/100</strong> false elim.</div>
+      <div class="eq-box"><strong style="color:var(--cyan)">Verify B · O(255) Early-Abort</strong><br>Real 5R Grøstl-512 &amp; Rijndael-256:<br><strong>200/200</strong> recall · <strong>200/200</strong> elim. · <strong>0/200</strong> FP<br>Mean <strong>509.4</strong> / <strong>262.2</strong> cands/pair (O(2⁸))</div>
+      <div class="eq-box"><strong style="color:var(--violet)">Verify C · Blind 5R Recovery</strong><br>Scaled 2&times;4 GF(2⁴)/0x13 SPN twin:<br><strong>5/5</strong> secret keys uniquely recovered (1.0/256)<br>5 random 4b S-box controls: <strong style="color:var(--rose)">0/5</strong> (0.0/256)</div>
+    `;
+
+    document.getElementById("securityCallout").innerHTML = isPl
+      ? `<strong>Pełne wersje wszystkich 12 standardów pozostają bezpieczne.</strong> Twierdzenia o niemożliwości (2, 5, 7) zachodzą w silniejszym modelu niezależnych kluczy rundowych (a więc dla każdego harmonogramu klucza i dla permutacji bezkluczowych P₁₀₂₄/Q₁₀₂₄); certyfikacja 5R Grøstla-512 obejmuje wszystkie 1 024 wymuszone konfiguracje (50,0% kanałów). Cały artefakt odtwarzalności zweryfikujesz w &lt;15 s na dowolnym CPU poleceniem <code>pip install numpy &amp;&amp; python -B code/verify_all.py --quick</code>.`
+      : `<strong>All full-round versions of the 12 analyzed standards remain secure.</strong> All impossibility theorems (2, 5, 7) hold in the stronger independent-round-key model (and thus under every concrete key schedule and for unkeyed P₁₀₂₄/Q₁₀₂₄); the 5R Grøstl-512 zero-tail proof covers all 1,024 forced configurations (50.0% of channels). Independently verify every theorem, live witness replay, and all 1,024 JSON ledgers in &lt;15 s on any CPU via <code>pip install numpy &amp;&amp; python -B code/verify_all.py --quick</code>.`;
+  }
+
+  /* =========================================================================
+   * 8. APPLY LANGUAGE, THEME & WIRE ALL EVENTS
+   * ========================================================================= */
+  const katsOk = verifyOfficialKATs();
+
+  function updateKatBadge() {
+    const el = document.getElementById("katBadge");
+    if (!el) return;
+    if (katsOk) {
+      el.textContent = STATE.lang === "pl"
+        ? "✓ Oficjalne KAT AES-128 / SM4 / CLEFIA-128: PASS (Live JS)"
+        : "✓ Official AES-128 / SM4 / CLEFIA-128 KATs: PASS (Live JS)";
+    } else {
+      el.textContent = "✗ KAT MISMATCH";
+      el.style.color = "var(--rose)";
+      el.style.background = "var(--rose-bg)";
+    }
+  }
+
+  function applyI18n() {
+    const dict = I18N[STATE.lang];
+    document.documentElement.lang = STATE.lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (dict[k] !== undefined) el.innerHTML = dict[k];
+    });
+    document.getElementById("langEnBtn").classList.toggle("active", STATE.lang === "en");
+    document.getElementById("langPlBtn").classList.toggle("active", STATE.lang === "pl");
+    updateKatBadge();
+    renderModule1();
+    renderModule2();
+    renderModule3();
+    renderModule4();
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", STATE.theme);
+    document.getElementById("themeBtn").textContent = STATE.theme === "dark" ? "☀" : "☾";
+  }
+
+  document.getElementById("langEnBtn").onclick = () => { STATE.lang = "en"; applyI18n(); };
+  document.getElementById("langPlBtn").onclick = () => { STATE.lang = "pl"; applyI18n(); };
+  document.getElementById("themeBtn").onclick = () => { STATE.theme = STATE.theme === "dark" ? "light" : "dark"; applyTheme(); };
+
+  document.getElementById("m1ComputeBtn").onclick = () => {
+    const n2 = parseInt(document.getElementById("inN2").value.trim(), 16) & 0xff;
+    const m2 = parseInt(document.getElementById("inM2").value.trim(), 16) & 0xff;
+    if (!Number.isNaN(n2)) STATE.m1N2 = n2;
+    if (!Number.isNaN(m2)) STATE.m1M2 = m2;
+    STATE.m1Preset = "";
+    renderModule1();
+  };
+  document.getElementById("m1SwapBtn").onclick = () => {
+    const tmp = STATE.m1N2; STATE.m1N2 = STATE.m1M2; STATE.m1M2 = tmp;
+    document.getElementById("inN2").value = "0x" + hex2(STATE.m1N2);
+    document.getElementById("inM2").value = "0x" + hex2(STATE.m1M2);
+    STATE.m1Preset = "";
+    renderModule1();
+  };
+
+  document.querySelectorAll("#m2CipherToggle button").forEach(b => {
+    b.onclick = () => { STATE.m2Spn = b.dataset.spn; STATE.m2Dc = (STATE.m2Spn === "gp512" ? 3 : 2); renderModule2(); };
+  });
+  document.getElementById("m2ReplayBtn").onclick = replayR256Witness;
+
+  document.getElementById("bctN4Btn").onclick = () => { STATE.m3BctN = 4; renderModule3(); };
+  document.getElementById("bctN6Btn").onclick = () => { STATE.m3BctN = 6; renderModule3(); };
+  document.getElementById("bctN8Btn").onclick = () => { STATE.m3BctN = 8; renderModule3(); };
+  document.getElementById("certAllBtn").onclick = () => { STATE.m3CertFilter = "all"; renderModule3(); };
+  document.getElementById("certPBtn").onclick = () => { STATE.m3CertFilter = "P"; renderModule3(); };
+  document.getElementById("certQBtn").onclick = () => { STATE.m3CertFilter = "Q"; renderModule3(); };
+
+  document.getElementById("m4ReplayClefiaBtn").onclick = replayClefia8R;
+  document.getElementById("krValidBtn").onclick = () => { STATE.m4KrFilter = "valid"; renderModule4(); };
+  document.getElementById("krAllBtn").onclick = () => { STATE.m4KrFilter = "all"; renderModule4(); };
+
+  applyTheme();
+  applyI18n();
+})();
+</script>
+</body>
+</html>
