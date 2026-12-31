@@ -27,7 +27,7 @@ Checks performed (zero skipped assertions, exit code 0 required):
       forced 5R Groestl-512 (P1024 + Q1024) formal certification JSON ledgers
       (0 gaps, 0 duplicates, 0 survivors, exact state count 3.582493e21 = 2^71.6015,
       8,049,095,411 DFS nodes, 188,952 leaves, 4.451e11x pruning speedup)
-  [6] Theorems 6-8 & Table V / App. A-B: Live black-box reduced-round CLEFIA-128
+  [6] Theorems 6-8 & Table V / App. B: Live black-box reduced-round CLEFIA-128
       replay of ALL 5 exported 5R, 7R, and 8R sharp-cliff witnesses from data/05
   [7] Table VI: Exact verification of all 15 complexity rows directly from data/02
       (including 6R 1+5+0 and 7R 2+5+0 Keyed Groestl-512 via ShiftBytes alignment)
@@ -390,7 +390,7 @@ def replay_all_exported_blackbox_witnesses() -> None:
         P4 = vg.cr.clefia128_decrypt_u32_batch(C2 ^ dC, wk_zero, rk_use, rounds=R, use_whitening=False, s0=s0_use, s1=s1_use)
         ret = [int(v) for v in (P3 ^ P4)[0]]
         assert all(ret[b] == 0 for b in range(4) if b != ib) and ret[ib] == int(w["dP12"][ib], 16)
-    print("  [PASS] Theorems 7-8 & App. A-B: Live black-box replay passed on ALL 5/5 exported CLEFIA-128 5R/7R/8R (P1, rk) witnesses!")
+    print("  [PASS] Theorems 7-8 & App. B: Live black-box replay passed on ALL 5/5 exported CLEFIA-128 5R/7R/8R (P1, rk) witnesses!")
 
 
 def verify_live_ledgers_and_witnesses() -> None:

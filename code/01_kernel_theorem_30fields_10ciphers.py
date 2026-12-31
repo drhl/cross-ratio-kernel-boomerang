@@ -3,7 +3,7 @@
 01_kernel_theorem_30fields_10ciphers.py
 ===============================================================================
 Complete Algebraic Verification of the Generalized Double-Affine Cross-Ratio
-Kernel Theorem (Theorem 1, Corollary 1, Tables I-III, Appendix A-C) across:
+Kernel Theorem (Theorem 1, Corollary 1, Tables I-III, Appendix C) across:
 
   Part 1: Exact 254-scalar census for FIPS 197 S_AES over GF(2^8)/0x11B
           (AES dr=2 rho=0x0d -> 65,024/65,025 global max; Groestl r3=7

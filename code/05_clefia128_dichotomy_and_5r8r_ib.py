@@ -3,7 +3,7 @@ r"""
 05_clefia128_dichotomy_and_5r8r_ib.py
 ===============================================================================
 SPN-Feistel Cross-Ratio Dichotomy & 5R-8R Impossible Boomerang Audit of
-Official RFC 6114 CLEFIA-128 (Theorems 6, 7, 8, Table V, Appendix A-B):
+Official RFC 6114 CLEFIA-128 (Theorems 6, 7, 8, Table V, Appendix B):
   1. SPN vs Feistel Cross-Ratio Dichotomy (Theorem 6): verifies exact FEBCT
      clamping at 74.78%-74.98% (0/255 all-a) vs SPN 99.802% (252/255 all-a).
   2. Exact Quartet Error Closure across all 225 branch masks for R = 5..10
